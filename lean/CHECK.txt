@@ -140,3 +140,17 @@ RecipRado.PP.rho_even_pow : ∀ (p j : ℕ), Nat.Prime p → 3 ≤ p → 1 ≤ j
 'RecipRado.PP.rho_even_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 - PrimePower/Rho.lean: redSol_ns, rho_le_ns, rho_pp_le, rho_even_pow 추가.
+
+추가 검사 7 (AI Assistant, 2026-12-22, ρ(p^m)/p^m → 0)
+
+lake build RecipRado : 오류 없음 (18851 jobs)
+
+RecipRado.PP.rho_pp_tendsto : ∀ (p : ℕ),
+  Nat.Prime p → 3 ≤ p → Filter.Tendsto (fun m => ↑(RecipRado.PP.rho (p ^ m)) / ↑p ^ m) Filter.atTop (nhds 0)
+'RecipRado.PP.rho_pp_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+RecipRado.PP.rho_pp_sqrt : ∀ (p m : ℕ), Nat.Prime p → 3 ≤ p → 2 ≤ m → RecipRado.PP.rho (p ^ m) ≤ 3 * p ^ ((m + 3) / 2)
+'RecipRado.PP.rho_pp_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
+@RecipRado.PP.RedSol.scale : ∀ {k M : ℕ} (c : ℕ),
+  0 < c → RecipRado.PP.RedSol k M → RecipRado.PP.RedSol (c * k) (c ^ 2 * M)
+
+- PrimePower/Rho.lean: RedSol.scale, rho_scale, rho_odd_pow, rho_pp_sqrt, rho_pp_tendsto 추가.

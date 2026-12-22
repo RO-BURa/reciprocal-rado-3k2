@@ -204,4 +204,115 @@ theorem rho_even_pow (p j : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) (hj : 1 ≤ j) :
       _ = (3 * p ^ j) * (p ^ j - 1) := by ring
   exact Nat.le_of_mul_le_mul_right h' (by omega)
 
+/-- **Scaling:** a solution for `k` with all `xᵢ ≤ M` gives one for `c·k` with all `xᵢ ≤ c²·M`
+(replace each `1/x` by `c` copies of `1/(c²x)`).  Hence `ρ(ck) ≤ c²·ρ(k)`. -/
+lemma RedSol.scale {k M : ℕ} (c : ℕ) (hc : 0 < c) (h : RedSol k M) : RedSol (c * k) (c ^ 2 * M) := by
+  obtain ⟨xs, hlen, hx, hsum⟩ := h
+  refine ⟨xs.flatMap (fun x => List.replicate c (c ^ 2 * x)), ?_, ?_, ?_⟩
+  · rw [List.length_flatMap]
+    simp only [List.length_replicate]
+    rw [← hlen]
+    clear hx hsum hlen
+    induction xs with
+    | nil => simp
+    | cons a L ih => simp [ih]; ring
+  · intro y hy
+    obtain ⟨x, hxm, hy'⟩ := List.mem_flatMap.mp hy
+    rw [List.eq_of_mem_replicate hy']
+    obtain ⟨h0, hle, hne⟩ := hx x hxm
+    refine ⟨by positivity, Nat.mul_le_mul_left _ hle, ?_⟩
+    intro heq
+    apply hne
+    have : c ^ 2 * x = c ^ 2 * (3 * k ^ 2) := by rw [heq]; ring
+    exact Nat.eq_of_mul_eq_mul_left (by positivity) this
+  · have hc' : (c : ℚ) ≠ 0 := by exact_mod_cast hc.ne'
+    have key : ∀ L : List ℕ, ((L.flatMap (fun x => List.replicate c (c ^ 2 * x))).map
+        (fun x : ℕ => (1 : ℚ) / x)).sum = (1 / (c : ℚ)) * (L.map (fun x : ℕ => (1 : ℚ) / x)).sum := by
+      intro L
+      induction L with
+      | nil => simp
+      | cons a L ih =>
+        rw [List.flatMap_cons, List.map_append, List.sum_append, ih]
+        simp only [List.map_replicate, List.sum_replicate, nsmul_eq_mul, List.map_cons,
+          List.sum_cons]
+        push_cast
+        rcases Nat.eq_zero_or_pos a with ha | ha
+        · subst ha; simp
+        · have ha' : (a : ℚ) ≠ 0 := by exact_mod_cast ha.ne'
+          field_simp
+    rw [key, hsum]
+    push_cast
+    field_simp
+
+lemma rho_scale (c k : ℕ) (hc : 1 ≤ c) (hk : 3 ≤ k) (hodd : k % 2 = 1) (hodd' : (c * k) % 2 = 1) :
+    rho (c * k) ≤ c ^ 2 * rho k := by
+  have h := (rho_spec k hk hodd).1
+  have h2 := RedSol.scale c (by omega) h
+  have e : c ^ 2 * (3 * k ^ 2 + rho k) = 3 * (c * k) ^ 2 + c ^ 2 * rho k := by ring
+  rw [e] at h2
+  have hck : 3 ≤ c * k := le_trans hk (Nat.le_mul_of_pos_left _ (by omega))
+  exact rho_le_of hck hodd' h2
+
+/-- **Odd powers:** `ρ(p^(2j+1)) ≤ p² · ρ(p^(2j)) ≤ 3 p^(j+2)`. -/
+theorem rho_odd_pow (p j : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) (hj : 1 ≤ j) :
+    rho (p ^ (2 * j + 1)) ≤ 3 * p ^ (j + 2) := by
+  have hodd : ∀ n, p ^ n % 2 = 1 := fun n =>
+    Nat.odd_iff.mp ((hp.odd_of_ne_two (by omega)).pow)
+  have hk : 3 ≤ p ^ (2 * j) := le_trans hp3 (Nat.le_self_pow (by omega) p)
+  have h1 := rho_scale p (p ^ (2 * j)) (by omega) hk (hodd _) (by rw [← pow_succ']; exact hodd _)
+  rw [← pow_succ'] at h1
+  have h2 := rho_even_pow p j hp hp3 hj
+  calc rho (p ^ (2 * j + 1)) ≤ p ^ 2 * rho (p ^ (2 * j)) := h1
+    _ ≤ p ^ 2 * (3 * p ^ j) := Nat.mul_le_mul_left _ h2
+    _ = 3 * p ^ (j + 2) := by ring
+
+/-- **All exponents `m ≥ 2`:** `ρ(p^m) ≤ 3 p^((m+3)/2)`, so `ρ(p^m)/p^m ≤ 3 p^((3-m)/2) → 0`
+as `m → ∞` for every fixed odd prime `p`. -/
+theorem rho_pp_sqrt (p m : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) (hm : 2 ≤ m) :
+    rho (p ^ m) ≤ 3 * p ^ ((m + 3) / 2) := by
+  rcases Nat.even_or_odd m with ⟨j, hj⟩ | ⟨j, hj⟩
+  · have h := rho_even_pow p j hp hp3 (by omega)
+    rw [show j + j = 2 * j by ring] at hj
+    subst hj
+    calc rho (p ^ (2 * j)) ≤ 3 * p ^ j := h
+      _ ≤ 3 * p ^ ((2 * j + 3) / 2) :=
+        Nat.mul_le_mul_left _ (Nat.pow_le_pow_right hp.pos (by omega))
+  · subst hj
+    have h := rho_odd_pow p j hp hp3 (by omega)
+    rwa [show (2 * j + 1 + 3) / 2 = j + 2 by omega]
+
+/-- **`ρ(p^m)/p^m → 0` as `m → ∞`** for every fixed odd prime `p`. -/
+theorem rho_pp_tendsto (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
+    Filter.Tendsto (fun m : ℕ => (rho (p ^ m) : ℝ) / (p ^ m : ℝ)) Filter.atTop (nhds 0) := by
+  have hp1 : (1 : ℝ) < p := by exact_mod_cast (show 1 < p by omega)
+  have hp0 : (0 : ℝ) < p := by linarith
+  -- upper bound g m = 3 p² / p^(m/2)
+  have hg : Filter.Tendsto (fun m : ℕ => (3 * (p : ℝ) ^ 2) / (p : ℝ) ^ (m / 2)) Filter.atTop (nhds 0) := by
+    apply Filter.Tendsto.div_atTop tendsto_const_nhds
+    have h2 : Filter.Tendsto (fun m : ℕ => m / 2) Filter.atTop Filter.atTop :=
+      Filter.tendsto_atTop_atTop.mpr (fun b => ⟨2 * b, fun a ha => by omega⟩)
+    exact (tendsto_pow_atTop_atTop_of_one_lt hp1).comp h2
+  apply squeeze_zero' (Filter.Eventually.of_forall (fun m => by positivity)) _ hg
+  rw [Filter.eventually_atTop]
+  refine ⟨2, fun m hm => ?_⟩
+  have hb := rho_pp_sqrt p m hp hp3 hm
+  have hb' : (rho (p ^ m) : ℝ) ≤ 3 * (p : ℝ) ^ (m / 2 + 2) := by
+    have : (rho (p ^ m) : ℝ) ≤ ((3 * p ^ ((m + 3) / 2) : ℕ) : ℝ) := by exact_mod_cast hb
+    push_cast at this
+    calc (rho (p ^ m) : ℝ) ≤ 3 * (p : ℝ) ^ ((m + 3) / 2) := this
+      _ ≤ 3 * (p : ℝ) ^ (m / 2 + 2) := by
+        gcongr
+        · exact hp1.le
+        · omega
+  have hpm : (p : ℝ) ^ m = (p : ℝ) ^ (m / 2) * (p : ℝ) ^ (m - m / 2) := by
+    rw [← pow_add]; congr 1; omega
+  have hge : (p : ℝ) ^ (m / 2) ≤ (p : ℝ) ^ (m - m / 2) := pow_le_pow_right₀ hp1.le (by omega)
+  have hpos : (0 : ℝ) < (p : ℝ) ^ (m / 2) := by positivity
+  rw [div_le_div_iff₀ (by positivity) hpos]
+  calc (rho (p ^ m) : ℝ) * (p : ℝ) ^ (m / 2) ≤ 3 * (p : ℝ) ^ (m / 2 + 2) * (p : ℝ) ^ (m / 2) := by
+        gcongr
+    _ = 3 * (p : ℝ) ^ 2 * ((p : ℝ) ^ (m / 2) * (p : ℝ) ^ (m / 2)) := by ring
+    _ ≤ 3 * (p : ℝ) ^ 2 * ((p : ℝ) ^ (m / 2) * (p : ℝ) ^ (m - m / 2)) := by gcongr
+    _ = 3 * (p : ℝ) ^ 2 * (p : ℝ) ^ m := by rw [hpm]
+
 end RecipRado.PP
