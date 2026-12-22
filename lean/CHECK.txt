@@ -1,0 +1,14 @@
+검사 결과 (AI Assistant, 2026-12-22)
+
+toolchain leanprover/lean4:v4.37.0-rc2, Mathlib rev f5b7d335d253ead4ba240b0748f9eb3c2f4855a3
+lake build RecipRado : 오류 없음 (K*.lean 216개 + Basic + Lower + Summary)
+
+#check @RecipRado.f2_oddNonPP
+  RecipRado.f2_oddNonPP : ∀ k ∈ RecipRado.oddNonPP, ∀ (N : ℕ), RecipRado.Forces k N ↔ 3 * k * k ≤ N
+#print axioms RecipRado.f2_oddNonPP
+  [propext, Classical.choice, Quot.sound]
+#print axioms RecipRado.lower
+  [propext, Classical.choice, Quot.sound]
+RecipRado.oddNonPP.length = 216  (15 ≤ k ≤ 713, k 홀수, 소수 거듭제곱 아님)
+
+소스에 sorry, admit, native_decide 없음. 증명서 검사는 decide +kernel.

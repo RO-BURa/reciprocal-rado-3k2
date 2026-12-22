@@ -1,0 +1,130 @@
+import RecipRado.Lower
+
+/-! Certificate for k = 417: every 2-colouring of [1, 521667] has a monochromatic solution.
+Author: AI Assistant -/
+
+set_option maxHeartbeats 4000000
+
+namespace RecipRado.K417
+
+def cls : List Iden := [
+  ⟨2, 270216, [(1, 3), (92, 556), (324, 270216)]⟩,
+  ⟨2, 40032, [(1, 3), (272, 1668), (144, 40032)]⟩,
+  ⟨2, 160128, [(2, 8), (276, 1152), (139, 13344)]⟩,
+  ⟨2, 60048, [(13, 27), (236, 15012), (168, 60048)]⟩,
+  ⟨2, 80064, [(15, 32), (300, 10008), (102, 80064)]⟩,
+  ⟨2, 720576, [(22, 64), (260, 1668), (135, 360288)]⟩,
+  ⟨2, 240192, [(30, 64), (113, 3753), (274, 240192)]⟩,
+  ⟨2, 180144, [(69, 139), (150, 60048), (198, 180144)]⟩,
+  ⟨2, 320256, [(69, 139), (108, 80064), (240, 106752)]⟩,
+  ⟨1, 972, [(1, 3), (232, 486), (184, 972)]⟩,
+  ⟨1, 360288, [(24, 32), (69, 278), (324, 180144)]⟩,
+  ⟨1, 2592, [(12, 32), (405, 648)]⟩,
+  ⟨1, 1152, [(21, 32), (396, 1152)]⟩,
+  ⟨1, 1152, [(49, 72), (368, 1152)]⟩,
+  ⟨1, 180144, [(71, 72), (196, 15012), (150, 180144)]⟩,
+  ⟨1, 648, [(231, 324), (186, 648)]⟩,
+  ⟨1, 768, [(351, 384), (66, 768)]⟩,
+  ⟨1, 417, [(417, 417)]⟩,
+  ⟨324, 1215972, [(1, 556), (318, 303993), (98, 405324)]⟩,
+  ⟨324, 720576, [(1, 834), (112, 180144), (304, 240192)]⟩,
+  ⟨324, 270216, [(1, 972), (4, 7506), (412, 270216)]⟩,
+  ⟨324, 270216, [(1, 1112), (175, 135108), (241, 270216)]⟩,
+  ⟨324, 180144, [(1, 1668), (4, 20016), (412, 180144)]⟩,
+  ⟨324, 270216, [(1, 1668), (32, 30024), (384, 270216)]⟩,
+  ⟨324, 2882304, [(2, 3336), (48, 106752), (367, 180144)]⟩,
+  ⟨324, 1215972, [(21, 11259), (297, 303993), (99, 405324)]⟩,
+  ⟨324, 2431944, [(25, 15012), (320, 270216), (72, 303993)]⟩,
+  ⟨432, 12970368, [(1, 729), (200, 405324), (216, 480384)]⟩,
+  ⟨432, 2882304, [(1, 1112), (48, 180144), (368, 320256)]⟩,
+  ⟨432, 960768, [(1, 1112), (112, 240192), (304, 320256)]⟩,
+  ⟨432, 4863888, [(1, 1251), (11, 60048), (405, 303993)]⟩,
+  ⟨432, 960768, [(1, 1251), (16, 60048), (400, 320256)]⟩,
+  ⟨432, 103762944, [(43, 30024), (54, 405324), (320, 427008)]⟩,
+  ⟨432, 9727776, [(44, 40032), (351, 303993), (22, 360288)]⟩,
+  ⟨486, 810648, [(47, 67554), (364, 270216), (6, 405324)]⟩,
+  ⟨512, 1281024, [(1, 1112), (102, 320256), (314, 427008)]⟩,
+  ⟨512, 3843072, [(6, 80064), (153, 120096), (258, 427008)]⟩,
+  ⟨512, 17293824, [(17, 160128), (373, 213504), (27, 270216)]⟩,
+  ⟨556, 1215972, [(4, 7506), (300, 303993), (113, 405324)]⟩,
+  ⟨556, 270216, [(3, 11259), (414, 270216)]⟩,
+  ⟨556, 320256, [(6, 13344), (3, 40032), (408, 320256)]⟩,
+  ⟨556, 240192, [(1, 15012), (416, 240192)]⟩,
+  ⟨576, 320256, [(1, 3336), (4, 26688), (412, 320256)]⟩,
+  ⟨576, 11529216, [(8, 60048), (201, 180144), (208, 427008)]⟩,
+  ⟨648, 4323456, [(1, 13344), (372, 270216), (44, 480384)]⟩,
+  ⟨648, 720576, [(1, 30024), (256, 240192), (160, 360288)]⟩,
+  ⟨648, 600960384, [(123, 135108), (278, 463704), (16, 480384)]⟩,
+  ⟨729, 25940736, [(19, 60048), (112, 320256), (286, 405324)]⟩,
+  ⟨729, 303993, [(417, 303993)]⟩,
+  ⟨768, 5764608, [(1, 160128), (74, 213504), (342, 360288)]⟩,
+  ⟨768, 34587648, [(31, 240192), (198, 270216), (188, 427008)]⟩,
+  ⟨834, 1215972, [(1, 11259), (102, 303993), (314, 405324)]⟩,
+  ⟨834, 1281024, [(57, 160128), (360, 427008)]⟩,
+  ⟨834, 720576, [(1, 180144), (28, 240192), (388, 360288)]⟩,
+  ⟨834, 427008, [(95, 213504), (322, 427008)]⟩,
+  ⟨834, 9727776, [(5, 270216), (72, 303993), (340, 360288)]⟩,
+  ⟨2, 834, [(417, 834)]⟩,
+  ⟨864, 3843072, [(2, 7506), (104, 427008), (311, 480384)]⟩,
+  ⟨864, 12970368, [(108, 270216), (297, 405324), (12, 480384)]⟩,
+  ⟨864, 360288, [(417, 360288)]⟩,
+  ⟨972, 4323456, [(1, 30024), (80, 270216), (336, 480384)]⟩,
+  ⟨972, 600960384, [(11, 67554), (278, 463704), (128, 480384)]⟩,
+  ⟨972, 34587648, [(8, 270216), (53, 320256), (356, 427008)]⟩,
+  ⟨972, 34587648, [(11, 270216), (86, 360288), (320, 427008)]⟩,
+  ⟨972, 34587648, [(44, 270216), (344, 427008), (29, 480384)]⟩,
+  ⟨972, 405324, [(417, 405324)]⟩,
+  ⟨1024, 427008, [(417, 427008)]⟩,
+  ⟨1112, 480384, [(1, 30024), (416, 480384)]⟩,
+  ⟨1112, 480384, [(5, 120096), (412, 480384)]⟩,
+  ⟨1112, 480384, [(15, 240192), (402, 480384)]⟩,
+  ⟨1112, 960768, [(30, 320256), (387, 480384)]⟩,
+  ⟨1112, 1441152, [(45, 360288), (372, 480384)]⟩,
+  ⟨1112, 463704, [(417, 463704)]⟩,
+  ⟨1152, 480384, [(417, 480384)]⟩,
+  ⟨3, 12520008, [(129, 648), (149, 1112), (139, 521667)]⟩,
+  ⟨1251, 521667, [(417, 521667)]⟩,
+  ⟨3, 1251, [(417, 1251)]⟩,
+  ⟨4, 1668, [(417, 1668)]⟩,
+  ⟨3, 463704, [(1, 4), (277, 3336), (139, 463704)]⟩,
+  ⟨3, 30024, [(1, 4), (298, 3753), (118, 30024)]⟩,
+  ⟨8, 3336, [(417, 3336)]⟩,
+  ⟨9, 3753, [(417, 3753)]⟩,
+  ⟨4, 60048, [(2, 9), (179, 7506), (236, 60048)]⟩,
+  ⟨8, 60048, [(1, 9), (2, 20016), (414, 30024)]⟩,
+  ⟨8, 80064, [(1, 9), (280, 26688), (136, 40032)]⟩,
+  ⟨27, 120096, [(2, 864), (5, 1251), (410, 13344)]⟩,
+  ⟨32, 160128, [(1, 139), (4, 1152), (412, 20016)]⟩,
+  ⟨32, 120096, [(12, 834), (3, 864), (402, 30024)]⟩,
+  ⟨32, 480384, [(87, 3753), (302, 40032), (28, 53376)]⟩,
+  ⟨32, 13344, [(417, 13344)]⟩,
+  ⟨36, 30024, [(1, 139), (101, 10008), (315, 30024)]⟩,
+  ⟨36, 20016, [(1, 278), (4, 1112), (412, 20016)]⟩,
+  ⟨36, 240192, [(7, 417), (282, 30024), (128, 80064)]⟩,
+  ⟨32, 320256, [(1, 36), (348, 106752), (68, 320256)]⟩,
+  ⟨64, 160128, [(2, 556), (8, 1152), (407, 80064)]⟩,
+  ⟨64, 106752, [(7, 768), (3, 1112), (407, 106752)]⟩,
+  ⟨64, 160128, [(3, 834), (2, 1152), (412, 40032)]⟩,
+  ⟨64, 53376, [(4, 834), (11, 3336), (402, 53376)]⟩,
+  ⟨8, 2161728, [(40, 324), (320, 240192), (57, 270216)]⟩,
+  ⟨9, 720576, [(7, 64), (21, 180144), (389, 240192)]⟩,
+  ⟨72, 120096, [(1, 417), (4, 864), (412, 60048)]⟩,
+  ⟨72, 80064, [(1, 417), (8, 1251), (408, 80064)]⟩,
+  ⟨3, 3843072, [(46, 432), (232, 1024), (139, 480384)]⟩,
+  ⟨8, 1921536, [(36, 512), (30, 556), (351, 480384)]⟩,
+  ⟨72, 66773376, [(5, 384), (139, 463704), (273, 480384)]⟩,
+  ⟨72, 133546752, [(10, 768), (278, 463704), (129, 480384)]⟩
+]
+
+def tree : Tree := (.node 3 (.node 1251 (.leaf 76) (.node 521667 (.node 1112 (.node 463704 (.leaf 72) (.node 648 (.leaf 74) (.node 1152 (.node 480384 (.leaf 73) (.node 135108 (.node 1 (.node 32 (.leaf 12) (.node 72 (.leaf 13) (.node 417 (.leaf 17) (.node 13344 (.node 80064 (.node 384 (.node 768 (.leaf 16) (.leaf 105)) (.leaf 104)) (.leaf 101)) (.leaf 89))))) (.node 32 (.node 324 (.node 417 (.node 270216 (.leaf 21) (.node 13344 (.leaf 89) (.leaf 44))) (.leaf 17)) (.leaf 15)) (.leaf 11))) (.leaf 46))) (.node 480384 (.node 30024 (.leaf 67) (.node 120096 (.leaf 68) (.node 240192 (.leaf 69) (.node 360288 (.leaf 71) (.leaf 45))))) (.leaf 73))))) (.node 463704 (.node 1152 (.node 480384 (.leaf 73) (.node 30024 (.node 120096 (.node 240192 (.node 320256 (.node 360288 (.node 648 (.leaf 45) (.node 864 (.leaf 59) (.node 1 (.node 32 (.leaf 12) (.node 72 (.leaf 13) (.node 417 (.leaf 17) (.node 13344 (.node 60048 (.node 80064 (.node 4 (.node 1668 (.leaf 77) (.node 3336 (.leaf 78) (.node 3753 (.leaf 79) (.node 8 (.node 2 (.leaf 2) (.node 834 (.node 180144 (.leaf 53) (.node 9 (.node 7506 (.leaf 82) (.node 427008 (.node 512 (.leaf 36) (.node 160128 (.leaf 52) (.node 213504 (.leaf 54) (.node 270216 (.node 768 (.leaf 50) (.node 303993 (.leaf 55) (.node 729 (.node 405324 (.leaf 47) (.node 556 (.node 11259 (.leaf 39) (.node 324 (.leaf 98) (.leaf 25))) (.leaf 38))) (.leaf 48)))) (.leaf 37))))) (.leaf 57))) (.leaf 81))) (.leaf 56))) (.leaf 80))))) (.node 1668 (.node 729 (.node 405324 (.leaf 47) (.node 303993 (.leaf 48) (.node 270216 (.node 324 (.leaf 23) (.node 556 (.node 2 (.leaf 0) (.node 11259 (.leaf 39) (.leaf 25))) (.leaf 18))) (.leaf 58)))) (.node 303993 (.node 270216 (.node 324 (.leaf 23) (.node 834 (.leaf 55) (.node 2 (.node 556 (.leaf 0) (.node 40032 (.leaf 1) (.node 8 (.leaf 2) (.node 64 (.leaf 5) (.node 3336 (.node 512 (.node 427008 (.leaf 36) (.node 160128 (.node 213504 (.leaf 37) (.leaf 54)) (.leaf 52))) (.leaf 103)) (.leaf 80)))))) (.leaf 56)))) (.node 405324 (.node 972 (.leaf 65) (.node 427008 (.node 432 (.leaf 32) (.node 512 (.leaf 36) (.node 1024 (.leaf 66) (.node 2 (.node 40032 (.leaf 1) (.node 8 (.leaf 2) (.node 64 (.leaf 5) (.node 834 (.leaf 56) (.node 3336 (.node 556 (.node 324 (.leaf 18) (.node 7506 (.leaf 38) (.leaf 20))) (.leaf 103)) (.leaf 80)))))) (.node 834 (.node 11259 (.leaf 51) (.node 556 (.node 324 (.leaf 18) (.node 7506 (.leaf 38) (.leaf 20))) (.leaf 39))) (.leaf 56)))))) (.leaf 64))) (.leaf 58))) (.leaf 48))) (.leaf 77))) (.leaf 101)) (.leaf 100)) (.leaf 89))))) (.node 32 (.node 324 (.node 417 (.node 13344 (.leaf 89) (.node 270216 (.node 1668 (.leaf 23) (.node 4 (.node 3336 (.leaf 78) (.node 3753 (.leaf 79) (.node 8 (.leaf 98) (.leaf 80)))) (.leaf 77))) (.leaf 44))) (.leaf 17)) (.leaf 15)) (.leaf 11))))) (.leaf 71)) (.leaf 70)) (.leaf 69)) (.leaf 68)) (.leaf 67))) (.node 480384 (.node 1 (.node 417 (.leaf 17) (.node 972 (.node 486 (.leaf 9) (.node 67554 (.leaf 61) (.node 405324 (.leaf 65) (.node 270216 (.node 30024 (.leaf 60) (.node 427008 (.leaf 64) (.node 432 (.node 1024 (.leaf 102) (.leaf 66)) (.leaf 32)))) (.leaf 34))))) (.node 405324 (.node 648 (.node 32 (.leaf 11) (.node 324 (.leaf 15) (.node 135108 (.leaf 46) (.node 270216 (.node 13344 (.leaf 44) (.leaf 89)) (.leaf 21))))) (.node 729 (.node 432 (.leaf 27) (.node 303993 (.leaf 48) (.node 60048 (.node 320256 (.leaf 47) (.node 180144 (.node 240192 (.node 864 (.node 270216 (.leaf 58) (.node 360288 (.leaf 59) (.node 40032 (.node 834 (.node 324 (.leaf 19) (.node 7506 (.node 135108 (.node 15012 (.node 72 (.leaf 14) (.node 556 (.leaf 41) (.node 11259 (.node 2 (.leaf 56) (.node 427008 (.leaf 57) (.leaf 62))) (.leaf 39)))) (.leaf 26)) (.leaf 21)) (.leaf 20))) (.leaf 55)) (.leaf 33)))) (.node 360288 (.node 834 (.leaf 53) (.node 2 (.node 139 (.leaf 7) (.node 9 (.node 3753 (.leaf 81) (.node 64 (.leaf 99) (.node 40032 (.node 1668 (.leaf 1) (.node 4 (.node 3336 (.leaf 78) (.node 8 (.node 7506 (.leaf 82) (.node 26688 (.leaf 84) (.node 576 (.node 427008 (.leaf 43) (.node 512 (.node 160128 (.node 213504 (.node 270216 (.leaf 37) (.leaf 62)) (.leaf 54)) (.leaf 52)) (.leaf 35))) (.leaf 42)))) (.leaf 80))) (.leaf 77))) (.leaf 96)))) (.node 3753 (.node 64 (.leaf 6) (.node 40032 (.node 1668 (.leaf 1) (.node 4 (.node 3336 (.leaf 78) (.node 30024 (.leaf 79) (.node 8 (.node 32 (.node 278 (.leaf 10) (.node 53376 (.leaf 88) (.leaf 97))) (.leaf 87)) (.leaf 80)))) (.leaf 77))) (.leaf 96))) (.leaf 81)))) (.leaf 56))) (.leaf 59))) (.leaf 29)) (.leaf 28))) (.leaf 30)))) (.node 303993 (.node 864 (.node 270216 (.leaf 58) (.node 360288 (.leaf 59) (.node 427008 (.node 7506 (.leaf 57) (.node 324 (.node 556 (.leaf 18) (.node 11259 (.leaf 25) (.leaf 39))) (.leaf 20))) (.leaf 63)))) (.node 360288 (.node 2 (.node 834 (.leaf 56) (.node 4 (.node 1668 (.leaf 77) (.node 3336 (.leaf 78) (.node 8 (.node 324 (.node 556 (.leaf 18) (.node 11259 (.leaf 25) (.node 270216 (.node 15012 (.leaf 26) (.node 240192 (.leaf 98) (.leaf 41))) (.leaf 39)))) (.node 270216 (.node 556 (.leaf 0) (.node 32 (.node 13344 (.leaf 89) (.node 27 (.node 768 (.node 384 (.leaf 16) (.node 72 (.leaf 105) (.node 60048 (.node 15012 (.leaf 3) (.node 240192 (.node 427008 (.leaf 50) (.node 160128 (.node 213504 (.leaf 49) (.leaf 54)) (.leaf 52))) (.leaf 41))) (.leaf 100)))) (.node 240192 (.node 9 (.node 3753 (.leaf 81) (.node 40032 (.node 432 (.leaf 33) (.node 26688 (.leaf 84) (.node 180144 (.node 278 (.leaf 10) (.node 64 (.leaf 99) (.node 80064 (.node 10008 (.leaf 4) (.node 106752 (.node 139 (.leaf 8) (.node 53376 (.node 36 (.node 320256 (.leaf 93) (.node 60048 (.node 15012 (.leaf 3) (.node 576 (.node 427008 (.leaf 43) (.node 512 (.node 160128 (.node 213504 (.leaf 37) (.leaf 54)) (.leaf 52)) (.leaf 35))) (.leaf 42))) (.leaf 31))) (.node 30024 (.node 20016 (.leaf 83) (.leaf 91)) (.leaf 90))) (.leaf 97))) (.leaf 95))) (.leaf 94)))) (.node 20016 (.node 106752 (.node 320256 (.node 30024 (.leaf 83) (.node 36 (.leaf 93) (.node 80064 (.node 10008 (.leaf 4) (.node 139 (.leaf 8) (.leaf 90))) (.leaf 92)))) (.leaf 28)) (.leaf 24)) (.leaf 22))))) (.node 320256 (.node 64 (.node 180144 (.leaf 99) (.node 20016 (.node 106752 (.node 30024 (.leaf 83) (.node 36 (.leaf 93) (.node 80064 (.node 10008 (.leaf 4) (.node 139 (.leaf 8) (.leaf 90))) (.leaf 92)))) (.leaf 24)) (.leaf 22))) (.leaf 96)) (.leaf 40)))) (.node 3753 (.node 64 (.leaf 6) (.node 30024 (.leaf 79) (.node 80064 (.node 10008 (.leaf 4) (.node 106752 (.node 139 (.leaf 8) (.node 36 (.node 320256 (.leaf 93) (.node 40032 (.node 432 (.leaf 33) (.node 180144 (.node 278 (.leaf 10) (.node 60048 (.node 15012 (.leaf 3) (.node 53376 (.leaf 88) (.leaf 97))) (.leaf 31))) (.leaf 28))) (.leaf 40))) (.leaf 90))) (.leaf 95))) (.leaf 94)))) (.leaf 81))) (.node 180144 (.node 278 (.leaf 10) (.node 15012 (.node 60048 (.leaf 3) (.node 72 (.leaf 14) (.leaf 100))) (.leaf 41))) (.leaf 19)))) (.leaf 85))) (.node 30024 (.node 3753 (.leaf 79) (.node 9 (.node 20016 (.leaf 83) (.node 180144 (.node 139 (.node 60048 (.leaf 7) (.node 13344 (.node 72 (.node 15012 (.leaf 14) (.node 240192 (.node 64 (.leaf 99) (.node 80064 (.node 106752 (.leaf 8) (.node 768 (.leaf 105) (.leaf 95))) (.leaf 94))) (.leaf 41))) (.leaf 100)) (.leaf 89))) (.leaf 86)) (.leaf 22))) (.leaf 81))) (.leaf 87)))) (.node 7506 (.node 135108 (.node 30024 (.node 556 (.leaf 38) (.node 11259 (.node 3753 (.leaf 79) (.node 9 (.node 60048 (.leaf 82) (.node 20016 (.leaf 83) (.node 180144 (.node 72 (.node 15012 (.leaf 14) (.node 240192 (.node 64 (.leaf 99) (.node 80064 (.node 40032 (.node 432 (.leaf 33) (.node 320256 (.node 26688 (.leaf 84) (.node 53376 (.node 384 (.leaf 104) (.node 768 (.leaf 105) (.node 106752 (.node 139 (.leaf 8) (.node 32 (.node 10008 (.leaf 4) (.node 278 (.leaf 10) (.node 13344 (.leaf 89) (.node 27 (.node 36 (.leaf 93) (.leaf 91)) (.leaf 85))))) (.leaf 86))) (.leaf 95)))) (.leaf 97))) (.leaf 31))) (.leaf 96)) (.leaf 94))) (.leaf 41))) (.leaf 100)) (.leaf 22)))) (.leaf 81))) (.leaf 39))) (.leaf 23)) (.leaf 21)) (.leaf 20)))) (.leaf 80)))) (.node 1668 (.node 40032 (.leaf 1) (.node 64 (.leaf 5) (.leaf 96))) (.leaf 77)))) (.node 834 (.node 11259 (.leaf 51) (.node 270216 (.leaf 55) (.node 556 (.node 324 (.leaf 18) (.node 7506 (.leaf 38) (.leaf 20))) (.leaf 39)))) (.leaf 56))) (.leaf 59))) (.leaf 48)))) (.leaf 65)))) (.node 32 (.node 72 (.node 417 (.node 13344 (.leaf 89) (.node 384 (.leaf 104) (.node 768 (.leaf 105) (.leaf 16)))) (.leaf 17)) (.leaf 13)) (.leaf 12))) (.leaf 73))) (.leaf 72))) (.leaf 75))) (.node 1251 (.node 521667 (.leaf 75) (.node 1112 (.node 463704 (.leaf 72) (.node 1152 (.node 480384 (.leaf 73) (.node 1 (.node 32 (.leaf 12) (.node 72 (.leaf 13) (.node 417 (.leaf 17) (.node 13344 (.node 384 (.node 768 (.leaf 16) (.leaf 105)) (.leaf 104)) (.leaf 89))))) (.node 417 (.node 972 (.node 405324 (.leaf 65) (.node 648 (.node 729 (.node 303993 (.leaf 48) (.node 864 (.node 360288 (.leaf 59) (.node 2 (.node 834 (.leaf 56) (.node 11259 (.node 270216 (.node 556 (.leaf 39) (.node 324 (.node 7506 (.leaf 20) (.leaf 38)) (.leaf 18))) (.leaf 55)) (.leaf 51))) (.node 834 (.node 4 (.node 1668 (.leaf 77) (.node 40032 (.node 64 (.leaf 96) (.leaf 5)) (.leaf 1))) (.node 1668 (.node 3336 (.node 8 (.leaf 80) (.node 324 (.node 270216 (.node 7506 (.leaf 20) (.node 135108 (.leaf 21) (.node 30024 (.leaf 23) (.node 556 (.node 11259 (.leaf 39) (.node 3753 (.node 9 (.leaf 81) (.node 60048 (.node 20016 (.node 180144 (.leaf 22) (.node 72 (.leaf 100) (.node 15012 (.node 240192 (.leaf 41) (.node 64 (.node 80064 (.leaf 94) (.node 40032 (.leaf 96) (.node 432 (.node 320256 (.leaf 31) (.node 26688 (.node 53376 (.leaf 97) (.node 384 (.node 768 (.node 106752 (.leaf 95) (.node 139 (.node 32 (.leaf 86) (.node 10008 (.node 278 (.node 13344 (.node 27 (.leaf 85) (.node 36 (.leaf 91) (.leaf 93))) (.leaf 89)) (.leaf 10)) (.leaf 4))) (.leaf 8))) (.leaf 105)) (.leaf 104))) (.leaf 84))) (.leaf 33)))) (.leaf 99))) (.leaf 14)))) (.leaf 83)) (.leaf 82))) (.leaf 79))) (.leaf 38))))) (.node 556 (.node 32 (.node 30024 (.leaf 87) (.node 3753 (.node 9 (.leaf 81) (.node 20016 (.node 180144 (.leaf 22) (.node 139 (.leaf 86) (.node 60048 (.node 13344 (.leaf 89) (.node 72 (.leaf 100) (.node 15012 (.node 240192 (.leaf 41) (.node 64 (.node 80064 (.leaf 94) (.node 106752 (.node 768 (.leaf 95) (.leaf 105)) (.leaf 8))) (.leaf 99))) (.leaf 14)))) (.leaf 7)))) (.leaf 83))) (.leaf 79))) (.node 13344 (.node 27 (.leaf 85) (.node 768 (.node 240192 (.node 180144 (.leaf 19) (.node 278 (.node 15012 (.leaf 41) (.node 60048 (.node 72 (.leaf 100) (.leaf 14)) (.leaf 3))) (.leaf 10))) (.node 9 (.node 3753 (.leaf 81) (.node 64 (.node 30024 (.node 80064 (.leaf 94) (.node 10008 (.node 106752 (.leaf 95) (.node 139 (.node 36 (.leaf 90) (.node 320256 (.node 40032 (.leaf 40) (.node 432 (.node 180144 (.leaf 28) (.node 278 (.node 60048 (.leaf 31) (.node 15012 (.node 53376 (.leaf 97) (.leaf 88)) (.leaf 3))) (.leaf 10))) (.leaf 33))) (.leaf 93))) (.leaf 8))) (.leaf 4))) (.leaf 79)) (.leaf 6))) (.node 3753 (.node 40032 (.node 320256 (.leaf 40) (.node 64 (.leaf 96) (.node 180144 (.node 20016 (.leaf 22) (.node 106752 (.leaf 24) (.node 30024 (.node 36 (.node 80064 (.leaf 92) (.node 10008 (.node 139 (.leaf 90) (.leaf 8)) (.leaf 4))) (.leaf 93)) (.leaf 83)))) (.leaf 99)))) (.node 432 (.node 26688 (.node 180144 (.node 20016 (.leaf 22) (.node 106752 (.leaf 24) (.node 320256 (.leaf 28) (.node 30024 (.node 36 (.node 80064 (.leaf 92) (.node 10008 (.node 139 (.leaf 90) (.leaf 8)) (.leaf 4))) (.leaf 93)) (.leaf 83))))) (.node 278 (.node 64 (.node 80064 (.leaf 94) (.node 10008 (.node 106752 (.leaf 95) (.node 139 (.node 53376 (.leaf 97) (.node 36 (.node 30024 (.leaf 90) (.node 20016 (.leaf 91) (.leaf 83))) (.node 320256 (.node 60048 (.leaf 31) (.node 15012 (.node 576 (.leaf 42) (.node 427008 (.node 512 (.leaf 35) (.node 160128 (.leaf 52) (.node 213504 (.leaf 54) (.leaf 37)))) (.leaf 43))) (.leaf 3))) (.leaf 93)))) (.leaf 8))) (.leaf 4))) (.leaf 99)) (.leaf 10))) (.leaf 84)) (.leaf 33))) (.leaf 81)))) (.node 384 (.node 72 (.node 60048 (.leaf 100) (.node 15012 (.node 240192 (.leaf 41) (.node 427008 (.node 160128 (.leaf 52) (.node 213504 (.leaf 54) (.leaf 49))) (.leaf 50))) (.leaf 3))) (.leaf 105)) (.leaf 16)))) (.leaf 89))) (.leaf 0))) (.node 556 (.node 11259 (.node 270216 (.leaf 39) (.node 15012 (.node 240192 (.leaf 41) (.leaf 98)) (.leaf 26))) (.leaf 25)) (.leaf 18)))) (.leaf 78)) (.leaf 77))) (.leaf 56)))) (.node 270216 (.node 360288 (.node 427008 (.leaf 63) (.node 7506 (.node 324 (.leaf 20) (.node 556 (.node 11259 (.leaf 39) (.leaf 25)) (.leaf 18))) (.leaf 57))) (.leaf 59)) (.leaf 58)))) (.node 432 (.node 303993 (.node 60048 (.leaf 30) (.node 320256 (.node 180144 (.leaf 28) (.node 240192 (.leaf 29) (.node 864 (.node 360288 (.leaf 59) (.node 834 (.node 2 (.leaf 56) (.node 139 (.node 9 (.node 3753 (.leaf 81) (.node 64 (.node 40032 (.leaf 96) (.node 1668 (.node 4 (.leaf 77) (.node 3336 (.node 30024 (.node 8 (.leaf 80) (.node 32 (.leaf 87) (.node 278 (.node 53376 (.leaf 97) (.leaf 88)) (.leaf 10)))) (.leaf 79)) (.leaf 78))) (.leaf 1))) (.leaf 6))) (.node 3753 (.node 64 (.node 40032 (.leaf 96) (.node 1668 (.node 4 (.leaf 77) (.node 3336 (.node 8 (.leaf 80) (.node 7506 (.node 26688 (.node 576 (.leaf 42) (.node 427008 (.node 512 (.leaf 35) (.node 160128 (.leaf 52) (.node 213504 (.leaf 54) (.node 270216 (.leaf 62) (.leaf 37))))) (.leaf 43))) (.leaf 84)) (.leaf 82))) (.leaf 78))) (.leaf 1))) (.leaf 99)) (.leaf 81))) (.leaf 7))) (.leaf 53))) (.node 270216 (.node 360288 (.node 40032 (.leaf 33) (.node 834 (.leaf 55) (.node 324 (.node 7506 (.leaf 20) (.node 135108 (.leaf 21) (.node 15012 (.leaf 26) (.node 72 (.node 556 (.node 11259 (.leaf 39) (.node 2 (.node 427008 (.leaf 62) (.leaf 57)) (.leaf 56))) (.leaf 41)) (.leaf 14))))) (.leaf 19)))) (.leaf 59)) (.leaf 58))))) (.leaf 47))) (.leaf 48)) (.leaf 27))) (.node 32 (.node 324 (.node 135108 (.node 270216 (.leaf 21) (.node 13344 (.leaf 89) (.leaf 44))) (.leaf 46)) (.leaf 15)) (.leaf 11)))) (.node 486 (.node 67554 (.node 405324 (.node 270216 (.leaf 34) (.node 30024 (.node 427008 (.node 432 (.leaf 32) (.node 1024 (.leaf 66) (.leaf 102))) (.leaf 64)) (.leaf 60))) (.leaf 65)) (.leaf 61)) (.leaf 9))) (.leaf 17)))) (.node 480384 (.node 30024 (.leaf 67) (.node 120096 (.leaf 68) (.node 240192 (.leaf 69) (.node 320256 (.leaf 70) (.node 360288 (.leaf 71) (.node 648 (.node 864 (.node 1 (.node 32 (.leaf 11) (.node 324 (.leaf 15) (.node 417 (.leaf 17) (.node 13344 (.node 270216 (.leaf 44) (.node 1668 (.node 4 (.leaf 77) (.node 3336 (.node 3753 (.node 8 (.leaf 80) (.leaf 98)) (.leaf 79)) (.leaf 78))) (.leaf 23))) (.leaf 89))))) (.node 32 (.node 72 (.node 417 (.node 13344 (.leaf 89) (.node 60048 (.leaf 100) (.node 80064 (.leaf 101) (.node 4 (.node 1668 (.leaf 77) (.node 729 (.node 303993 (.leaf 48) (.node 270216 (.node 405324 (.leaf 58) (.node 972 (.node 427008 (.leaf 64) (.node 432 (.node 512 (.node 1024 (.node 2 (.node 834 (.leaf 56) (.node 11259 (.node 556 (.leaf 39) (.node 324 (.node 7506 (.leaf 20) (.leaf 38)) (.leaf 18))) (.leaf 51))) (.node 40032 (.node 8 (.node 64 (.node 834 (.node 3336 (.leaf 80) (.node 556 (.leaf 103) (.node 324 (.node 7506 (.leaf 20) (.leaf 38)) (.leaf 18)))) (.leaf 56)) (.leaf 5)) (.leaf 2)) (.leaf 1))) (.leaf 66)) (.leaf 36)) (.leaf 32))) (.leaf 65))) (.node 324 (.node 834 (.node 2 (.leaf 56) (.node 556 (.node 40032 (.node 8 (.node 64 (.node 3336 (.leaf 80) (.node 512 (.leaf 103) (.node 427008 (.node 160128 (.leaf 52) (.node 213504 (.leaf 54) (.leaf 37))) (.leaf 36)))) (.leaf 5)) (.leaf 2)) (.leaf 1)) (.leaf 0))) (.leaf 55)) (.leaf 23)))) (.node 405324 (.node 303993 (.node 270216 (.leaf 58) (.node 324 (.node 556 (.leaf 18) (.node 2 (.node 11259 (.leaf 25) (.leaf 39)) (.leaf 0))) (.leaf 23))) (.leaf 48)) (.leaf 47)))) (.node 1668 (.node 3336 (.node 3753 (.node 8 (.leaf 80) (.node 2 (.node 834 (.leaf 56) (.node 180144 (.node 9 (.leaf 81) (.node 7506 (.node 427008 (.leaf 57) (.node 512 (.node 160128 (.node 213504 (.node 270216 (.leaf 37) (.node 768 (.node 303993 (.node 729 (.leaf 48) (.node 405324 (.node 556 (.leaf 38) (.node 11259 (.node 324 (.leaf 25) (.leaf 98)) (.leaf 39))) (.leaf 47))) (.leaf 55)) (.leaf 50))) (.leaf 54)) (.leaf 52)) (.leaf 36))) (.leaf 82))) (.leaf 53))) (.leaf 2))) (.leaf 79)) (.leaf 78)) (.leaf 77)))))) (.leaf 17)) (.leaf 13)) (.leaf 12))) (.leaf 59)) (.leaf 45))))))) (.leaf 73)))) (.node 463704 (.node 648 (.node 1152 (.node 480384 (.leaf 73) (.node 30024 (.node 120096 (.node 240192 (.node 360288 (.leaf 45) (.leaf 71)) (.leaf 69)) (.leaf 68)) (.leaf 67))) (.node 480384 (.node 135108 (.leaf 46) (.node 1 (.node 32 (.leaf 11) (.node 324 (.leaf 15) (.node 417 (.leaf 17) (.node 270216 (.node 13344 (.leaf 44) (.leaf 89)) (.leaf 21))))) (.node 32 (.node 72 (.node 417 (.node 13344 (.leaf 89) (.node 80064 (.leaf 101) (.node 384 (.leaf 104) (.node 768 (.leaf 105) (.leaf 16))))) (.leaf 17)) (.leaf 13)) (.leaf 12)))) (.leaf 73))) (.leaf 74)) (.leaf 72)))) (.leaf 76)))
+
+theorem upper : Forces 417 521667 :=
+  forces_of_cert cls tree (by decide +kernel) (by decide +kernel)
+
+/-- f₂(417) = 521667 -/
+theorem f2 (N : ℕ) : Forces 417 N ↔ 521667 ≤ N := by
+  have := iff_of_upper 417 (by norm_num) upper N
+  norm_num at this ⊢
+  exact this
+
+end RecipRado.K417
