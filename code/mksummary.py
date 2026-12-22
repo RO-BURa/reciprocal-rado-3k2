@@ -2,7 +2,7 @@
 import glob, re, os
 from sympy import factorint
 ks=sorted(int(re.search(r'K(\d+)\.lean',f).group(1)) for f in glob.glob('/tmp/lean/proj/RecipRado/K*.lean'))
-allodd=[k for k in range(15,5000,2) if len(factorint(k))>1]
+allodd=[k for k in range(15,20002,2) if len(factorint(k))>1]
 K=15
 for k in allodd:
     if k in ks: K=k
