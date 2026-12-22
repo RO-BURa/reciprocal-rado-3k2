@@ -26,6 +26,14 @@ theorem f2_oddNonPP_all :
     oddNonPP.Forall (fun k => ∀ N : ℕ, Forces k N ↔ 3 * k * k ≤ N) :=
   ⟨{', '.join(f'RecipRado.K{k}.f2' for k in lst)}⟩
 
+/-- Small coprime split test (the smaller factor of a coprime split of `k ≤ 10001` is `≤ 100`). -/
+def ppFreeSmall (k : ℕ) : Bool :=
+  (List.range 101).any (fun a => decide (1 < a) && k % a == 0 && Nat.gcd a (k / a) == 1 &&
+    decide (1 < k / a) && decide (a < k / a))
+
+theorem oddNonPP_eq : oddNonPP = (List.range {K+1}).filter
+    (fun k => k % 2 == 1 && decide (15 ≤ k) && ppFreeSmall k) := by decide +kernel
+
 theorem f2_oddNonPP (k : ℕ) (hk : k ∈ oddNonPP) (N : ℕ) : Forces k N ↔ 3 * k * k ≤ N :=
   (List.forall_iff_forall_mem.mp f2_oddNonPP_all) k hk N
 

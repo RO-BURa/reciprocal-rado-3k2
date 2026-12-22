@@ -1,17 +1,30 @@
 검사 결과 (AI Assistant, 2026-12-22)
 
 toolchain leanprover/lean4:v4.37.0-rc2, Mathlib rev f5b7d335d253ead4ba240b0748f9eb3c2f4855a3
-lake build RecipRado : 오류 없음 (K*.lean 1801개 + Basic + Lower + Summary)
+lake build RecipRado : 오류 없음 (25885 jobs; K*.lean 3733개 + Basic + Lower + Summary + General/*)
 
-#check @RecipRado.f2_oddNonPP
-  RecipRado.f2_oddNonPP : ∀ k ∈ RecipRado.oddNonPP, ∀ (N : ℕ), RecipRado.Forces k N ↔ 3 * k * k ≤ N
-#print axioms RecipRado.f2_oddNonPP
+#check @RecipRado.f2_odd
+  RecipRado.f2_odd : ∀ (k : ℕ), 4 ≤ k → k % 2 = 1 → ¬IsPrimePow k →
+    ∀ (N : ℕ), RecipRado.Forces k N ↔ 3 * k * k ≤ N
+#print axioms RecipRado.f2_odd
   [propext, Classical.choice, Quot.sound]
 #print axioms RecipRado.lower
   [propext, Classical.choice, Quot.sound]
-RecipRado.oddNonPP.length = 1801  (15 ≤ k ≤ 5001, k 홀수, 소수 거듭제곱 아님)
+RecipRado.oddNonPP.length = 3733  (15 ≤ k ≤ 10001, k 홀수, 소수 거듭제곱 아님)
 
-소스에 sorry, admit, native_decide 없음. 증명서 검사는 decide +kernel.
-K15~K713: SAT로 찾은 항등식 목록(data/cores). K715~K5001: 구조화된 항등식 목록
-(data/cores_struct, code/struct_cert.py: 사다리 + 매개변수 코어 + 경우 H 구성 또는 3m 가족)으로 만든 증명서.
-full_proof.md 6절의 예외 15개(731~1717)도 이 범위에 들어가 Lean으로 검사되었다.
+소스에 sorry, admit, native_decide, axiom 선언 없음. 계산 검사는 decide / decide +kernel.
+
+구성
+- Basic.lean: Forces 정의, 증명서 검사기와 건전성.
+- Lower.lean: 하한 f₂(k) ≥ 3k² (k ≥ 3).
+- K15~K10001.lean, Summary.lean: k ≤ 10001의 k별 증명서 (oddNonPP_eq로 목록 = 홀수·비소수거듭제곱 판정).
+- General/Frame.lean: NoSol, 단색 해 보조정리, (★).
+- General/Ladder.lean: 환원 경우 iv (사다리 귀납, 모든 홀수 k ≥ 5).
+- General/Red1.lean, Red3.lean: 환원 경우 ii, i_b, iii (k mod 4별, code/gen_lean_reduction.py로 생성).
+- General/Reduction.lean: 환원 정리 (홀수 k ≥ 5001이면 경우 H).
+- General/CaseH.lean: 경우 H의 (★) 색, 빨강 엔진.
+- General/ModAux.lean: A, B 존재 (Bezout).
+- General/LemmaG.lean: 보조정리 G (q ≥ 13, m > q, 서로소).
+- General/Small.lean, Small57.lean: q = 11, 9, 7, 5.
+- General/Fam3m.lean, Lemma3.lean: k = 3m (3 ∤ m), 마지막 항등식 12벌, m mod 270 전수 decide.
+- General/Main.lean: 최종 정리 f2_odd (서로소 분해의 작은 쪽 a로 경우 나누기).

@@ -2,8 +2,11 @@
 
 Made with AI assistance.
 
-**상태 (2026-12-22):** 컴퓨터 보조 증명. AI 독립 검토 1회에서 오류와 논리적 빈틈은 나오지 않았다.
-사람 검토 전이다. Lean 커널 검사는 홀수 k ≤ 5001에만 있다.
+**상태 (2026-12-22):** 홀수 k 전체를 Lean 4 + Mathlib으로 형식화했다.
+최종 정리 `RecipRado.f2_odd`: 홀수 k ≥ 4이고 소수 거듭제곱이 아니면, 모든 N에 대해 `Forces k N ↔ 3k² ≤ N`.
+`sorry`, `native_decide`, 추가 공리 없음(`#print axioms`: propext, Classical.choice, Quot.sound).
+짝수 k는 공개 Lean 결과(아래)를 인용한다. 두 저장소의 `Forces` 정의는 같다.
+AI 독립 검토 1회를 거쳤고, 사람 검토 전이다.
 
 ## English summary
 
@@ -13,9 +16,11 @@ that is not an odd prime power. Even k ≥ 4 was formalised in Lean by Cameron-L
 (number-theory/unit-fractions). This repository gives a computer-assisted proof of the remaining odd case
 (`full_proof.md`): a reduction to one colour pattern, an infinite family k = 3m, a general lemma for
 k = q·m with a coprime factor q ≥ 19, residue-class tables for q ∈ {5, 7, 9, 11, 13, 17}, and SAT checks
-for 15 exceptional k. All 1801 odd non-prime-power k with 15 ≤ k ≤ 5001 are also checked in Lean 4 + Mathlib
-(`decide +kernel`, no `sorry`, no `native_decide`). Status: computer-assisted, one independent AI review,
-not yet reviewed by a human; Lean covers only k ≤ 5001.
+for 15 exceptional k. All 3733 odd non-prime-power k with 15 ≤ k ≤ 10001 have per-k certificates in Lean 4 + Mathlib
+(`decide +kernel`, no `sorry`, no `native_decide`). The whole odd case is now formalised: `RecipRado.f2_odd` states that for odd k ≥ 4 that is not a
+prime power, every N satisfies `Forces k N ↔ 3k² ≤ N`, with no `sorry`, no `native_decide` and only
+the standard axioms (k ≤ 10001 by per-k certificates, k > 10001 by the general argument in
+`lean/RecipRado/General`). Not yet reviewed by a human.
 
 ## 결과
 
@@ -33,14 +38,21 @@ not yet reviewed by a human; Lean covers only k ≤ 5001.
 2. **k = 3m, 3 ∤ m** (`proof_3m.md`): 9, 27, 54, m, 2m, 4m을 강제하고 m mod 30240별 마지막 항등식 12벌.
 3. **보조정리 G** (`full_proof.md` 4절): k = q·m, gcd(q, m) = 1, q ≥ 19, m > q면 경우 H가 모순. 손 증명.
 4. **작은 q** (5절): q = 5, 7, 11, 13, 17은 m mod 2q² 나머지류 표, q = 7은 강제 사슬, q = 9는 분할 하나 추가.
-5. **덮기** (6절): 위로 덮이지 않는 k > 713은 15개(모두 17·m)이고 각각 SAT와 Lean으로 확인. k ≤ 5001은 Lean.
+5. **덮기** (6절): 위로 덮이지 않는 k > 713은 15개(모두 17·m)이고 각각 SAT와 Lean으로 확인.
+
+## Lean 형식화 (`lean/CHECK.txt`)
+
+- k ≤ 10001: k별 증명서 3733개.
+- k > 10001: 일반 논법을 그대로 형식화했다(`lean/RecipRado/General`). 환원 정리, 보조정리 G(q ≥ 13으로 낮춤),
+  q = 11, 9, 7, 5 전용 구성(나머지류 표 없이 s = q − 1 등 한 가지 구성), k = 3m 가족(m mod 270 전수 decide).
+  서로소 분해 k = a·b (a < b)의 작은 쪽 a로 경우를 나눈다: a ≥ 13이면 보조정리 G, a ∈ {3, 5, 7, 9, 11}이면 전용 정리.
 
 ## 검증 수준
 
 - 손 증명: 사다리 경우, 빨강 엔진, 보조정리 G.
 - 기호 검산(sympy): 환원의 k mod 4별 항등식, 3m 가족, q = 7 사슬.
 - 유한 계산(Python, SAT): 작은 k, 나머지류 표, 예외 15개.
-- Lean 커널 검사: 15 ≤ k ≤ 5001의 홀수 비소수거듭제곱 1801개 (`lean/CHECK.txt`). 예외 15개 포함.
+- Lean: 홀수 k 전체 (`RecipRado.f2_odd`, `lean/CHECK.txt`).
 
 ## 파일
 
