@@ -131,4 +131,77 @@ theorem f2_ge_rho (p m : ℕ) (hp : p.Prime) (hp5 : 5 ≤ p) (hm : 1 ≤ m) :
   have := rho_le p m hp hp5 hm
   exact lower_rho p m T hp (by omega) hm hT (by omega)
 
+/-- Two-value family for `k = n(1 + (n-1)s)` (`n = m + 1`):
+`1/(3k) = (ms)/(3k(k-1)) + (k - ms)/(3k² + 3ns)`.  So `ρ(k) ≤ 3ns`. -/
+lemma redSol_ns (m s : ℕ) (hm : 1 ≤ m) (hs : 1 ≤ s) :
+    RedSol ((m + 1) * (1 + m * s)) (3 * ((m + 1) * (1 + m * s)) ^ 2 + 3 * (m + 1) * s) := by
+  set k := (m + 1) * (1 + m * s) with hk
+  have hk1 : k = (m + m * s * (m + 1)) + 1 := by rw [hk]; ring
+  apply redSol_two k (m * s) (m + 1 + m ^ 2 * s) (3 * k * (m + m * s * (m + 1)))
+    (3 * k ^ 2 + 3 * (m + 1) * s) _ (by rw [hk]; ring)
+  · refine ⟨by positivity, ?_, ?_⟩
+    · have : 3 * k * (m + m * s * (m + 1)) ≤ 3 * k ^ 2 := by
+        rw [hk1]; nlinarith
+      omega
+    · intro h
+      have hlt : 3 * k * (m + m * s * (m + 1)) < 3 * k * k :=
+        Nat.mul_lt_mul_of_pos_left (by omega) (by omega)
+      have hkk : 3 * k * k = 3 * k ^ 2 := by ring
+      omega
+  · refine ⟨by positivity, le_rfl, ?_⟩
+    have : 0 < 3 * (m + 1) * s := by positivity
+    omega
+  · rw [hk1]; push_cast
+    have hm' : (1 : ℚ) ≤ m := by exact_mod_cast hm
+    have hs' : (1 : ℚ) ≤ s := by exact_mod_cast hs
+    field_simp
+    ring
+
+theorem rho_le_ns (m s : ℕ) (hm : 1 ≤ m) (hs : 1 ≤ s) (hodd : ((m + 1) * (1 + m * s)) % 2 = 1) :
+    rho ((m + 1) * (1 + m * s)) ≤ 3 * (m + 1) * s := by
+  apply rho_le_of _ hodd (redSol_ns m s hm hs)
+  have : 2 * 2 ≤ (m + 1) * (1 + m * s) := Nat.mul_le_mul (by omega) (by nlinarith)
+  omega
+
+/-- **Prime powers with `m ≥ 2`.** If `1 ≤ j < m` and `j ∣ m` then, for an odd prime `p`,
+`ρ(p^m) · (p^j - 1) ≤ 3 p^j (p^(m-j) - 1)`; so `ρ(p^m) < 3 p^m / (p^j - 1)`.
+With `j = m/2` (`m` even) this is `ρ(k) ≤ 3√k`. -/
+theorem rho_pp_le (p m j : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) (hj : 1 ≤ j) (hjm : j ∣ m)
+    (hjlt : j < m) : rho (p ^ m) * (p ^ j - 1) ≤ 3 * p ^ j * (p ^ (m - j) - 1) := by
+  have hpj : 3 ≤ p ^ j := le_trans hp3 (Nat.le_self_pow (by omega) p)
+  have hdiv : p ^ j - 1 ∣ p ^ (m - j) - 1 := by
+    obtain ⟨t, ht⟩ := hjm
+    have hmj : m - j = j * (t - 1) := by
+      rcases t with _ | t
+      · simp at ht; omega
+      · rw [ht]; simp [Nat.mul_succ]
+    rw [hmj, pow_mul]
+    simpa using Nat.sub_dvd_pow_sub_pow (p ^ j) 1 (t - 1)
+  obtain ⟨s, hs⟩ := hdiv
+  have hpos : 1 ≤ p ^ (m - j) := Nat.one_le_pow _ _ hp.pos
+  have hpos2 : p ≤ p ^ (m - j) := Nat.le_self_pow (by omega) p
+  have hs1 : 1 ≤ s := by
+    rcases Nat.eq_zero_or_pos s with h0 | h0
+    · rw [h0, mul_zero] at hs; omega
+    · exact h0
+  have hk : p ^ m = (p ^ j - 1 + 1) * (1 + (p ^ j - 1) * s) := by
+    rw [Nat.sub_add_cancel (by omega), ← hs, Nat.add_sub_cancel' hpos, ← pow_add,
+      Nat.add_sub_cancel' hjlt.le]
+  have hodd : p ^ m % 2 = 1 := Nat.odd_iff.mp ((hp.odd_of_ne_two (by omega)).pow)
+  have := rho_le_ns (p ^ j - 1) s (by omega) hs1 (by rw [← hk]; exact hodd)
+  rw [← hk, Nat.sub_add_cancel (by omega)] at this
+  calc rho (p ^ m) * (p ^ j - 1) ≤ 3 * p ^ j * s * (p ^ j - 1) := Nat.mul_le_mul_right _ this
+    _ = 3 * p ^ j * (p ^ (m - j) - 1) := by rw [hs]; ring
+
+/-- **Even powers:** `ρ(p^(2j)) ≤ 3 p^j = 3√k`, so `ρ(k)/k → 0` along even prime powers. -/
+theorem rho_even_pow (p j : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) (hj : 1 ≤ j) :
+    rho (p ^ (2 * j)) ≤ 3 * p ^ j := by
+  have h := rho_pp_le p (2 * j) j hp hp3 hj ⟨2, by ring⟩ (by omega)
+  have hpj : 3 ≤ p ^ j := le_trans hp3 (Nat.le_self_pow (by omega) p)
+  rw [show 2 * j - j = j by omega] at h
+  have h' : rho (p ^ (2 * j)) * (p ^ j - 1) ≤ (3 * p ^ j) * (p ^ j - 1) := by
+    calc _ ≤ _ := h
+      _ = (3 * p ^ j) * (p ^ j - 1) := by ring
+  exact Nat.le_of_mul_le_mul_right h' (by omega)
+
 end RecipRado.PP

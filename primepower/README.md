@@ -22,7 +22,7 @@ k ≡ 1 (mod 6)이면 상한은 3k² + (k−1)/2이고, k = 13, 19, 25, 31, 37, 
 
 ρ(k)를 1/(3k) = Σ 1/xᵢ (xᵢ ≤ 3k² + T, xᵢ ≠ 3k²)가 풀리는 가장 작은 T로 두면,
 p ≥ 5인 모든 소수 거듭제곱에서 **3k² + ρ(k) ≤ f₂(k) ≤ 3k² + 3k**이다(하한 `RecipRado.PP.f2_ge_rho`, Lean).
-ρ(k) ≤ k − 2 (k ≡ 1 mod 6이면 (k−1)/2)도 Lean이다. f₂(k) = 3k² + ρ(k)는 k = 7과 9 ≤ k ≤ 47에서 성립하고,
+ρ(k) ≤ k − 2 (k ≡ 1 mod 6이면 (k−1)/2)도 Lean이다. k ≡ 1 (mod 6), k ≥ 49이면 ρ(k) = (k−1)/2일 때 f₂(k) = 3k² + (k−1)/2가 정확히 정해진다(`Cond.lean`). 그래서 f₂(61) = 11193, f₂(67) = 13500도 새로 정해졌다(`rho_research.md`). f₂(k) = 3k² + ρ(k)는 k = 7과 9 ≤ k ≤ 47에서 성립하고,
 일반 k의 상한 쪽은 막혀 있다(이유는 `general_formula.md`). ρ 자체에는 닫힌 식이 없어 보인다.
 
 ### 0′. 새 하한 (Lean): f₂(k) ≥ 3k² + 3
@@ -64,16 +64,18 @@ p ≥ 5인 모든 소수 거듭제곱에서 **3k² + ρ(k) ≤ f₂(k) ≤ 3k² 
 | 41 | 5070 | 27 | Lean `E41` | 완전 탐색 |
 | 43 | 5568 | 21 | Lean `E43` | 완전 탐색 |
 | 47 | 6647 | 20 | Lean `E47` | 완전 탐색 |
+| 61 | 11193 | 30 | Lean `Cond` (3k² + (k−1)/2) | ρ(61) = 30 계산 + Lean `f2_ge_rho` |
+| 67 | 13500 | 33 | Lean `Cond` (3k² + (k−1)/2) | ρ(67) = 33 계산 + Lean `f2_ge_rho` |
 
-k ≤ 25 값은 원 논문 표(증명서 없는 SAT 계산)와 모두 같다. k = 27, 29, 31, 37, 41, 43, 47은 새 값이다.
+k ≤ 25 값은 원 논문 표(증명서 없는 SAT 계산)와 모두 같다. k = 27, 29, 31, 37, 41, 43, 47, 61, 67은 새 값이다.
 Lean 상한 증명서(`E{k}`)는 환원 정리를 가정으로 두지 않고 항등식 목록과 결정 트리만으로 `Forces k f₂(k)`를 보인다.
 하한은 f₂(k) − 1까지의 색칠을 실제로 주고 단색 해가 없음을 완전 탐색(`code/valsearch.py`)으로 확인했다. k별 정확한 하한은 아직 Lean이 아니고, Lean 하한은 아래 0′의 일반 정리(3k² + 3, 3k² + 4)까지다.
 
 ### 3. 하한만 확인한 값
 
-| k | 49 | 53 | 59 | 61 | 67 | 71 | 73 |
-|---|---|---|---|---|---|---|---|
-| f₂(k) − 3k² ≥ | 17 | 28 | 26 | 30 | 33 | 35 | 21 |
+| k | 49 | 53 | 59 | 71 | 73 |
+|---|---|---|---|---|---|
+| f₂(k) − 3k² ≥ | 17 | 28 | 26 | 35 | 21 |
 
 ### 4. 규칙: f₂(k) = 3k² + ρ(k)
 
@@ -111,12 +113,13 @@ N = 3k²로 두고, **ρ(k)** = 1/(3k) = 1/x₁ + ⋯ + 1/x_k가 x_i ∈ [3k, N+
 ## 파일
 
 - `linear_upper.md`: 주 정리 3k² ≤ f₂(k) ≤ 3k² + 3k.
+- `rho_research.md`: ρ(k) 연구(조건부 정확한 값, 두 값 해 보조정리, 매끄러운 수와의 관계, 추측).
 - `general_formula.md`: 일반 공식 f₂(k) = 3k² + ρ(k)의 현황(증명한 하한, 막힌 상한).
 - `lower_bound.md`: 새 하한 f₂(p^m) ≥ 3p^{2m} + 1 + W(p)의 손증명.
 - `quadratic.md`: 이차 상한 증명(2배 축소).
 - `data/`: `cegar_k*.json`(전체 CEGAR), `scegar_k*.json`(작은 집합 CEGAR, 경우 H), `frame_k*.json`(하한 색칠),
   `exactcert_k*.json`·`smallcert_k*.json`(Lean에 들어간 항등식), `rho_table*.jsonl`.
-- Lean 파일은 저장소의 `lean/RecipRado/PrimePower/`(`Final.lean`, `Summary.lean`, `LowerPP.lean`, `Rho.lean`, `PInt.lean`, `Upper.lean`, `Fam/`, `Quadratic.lean`, `Small/`, `Exact/`)와
+- Lean 파일은 저장소의 `lean/RecipRado/PrimePower/`(`Final.lean`, `Summary.lean`, `LowerPP.lean`, `Rho.lean`, `Cond.lean`, `PInt.lean`, `Upper.lean`, `Fam/`, `Quadratic.lean`, `Small/`, `Exact/`)와
   `lean/RecipRado/General/`(`Reduction.lean` 임계값 49, `Red1.lean`, `Red3.lean`, `Double.lean`)에 있다.
 
 Python 의존성: python-sat, sympy.

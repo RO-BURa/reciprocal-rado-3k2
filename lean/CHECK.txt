@@ -111,3 +111,32 @@ RecipRado.f2_odd : ∀ (k : ℕ), 4 ≤ k → k % 2 = 1 → ¬IsPrimePow k → �
 - Summary.lean: oddNonPP = [15, 549]의 홀수·비소수거듭제곱 161개 (code/mksummary.py, 출력이 파일과 같음). K551~K10001.lean 3572개 삭제.
 
 소스에 sorry, admit, native_decide, axiom 선언 없음.
+
+추가 검사 5 (AI Assistant, 2026-12-22, 조건부 정확한 값)
+
+lake build RecipRado : 오류 없음 (18851 jobs)
+
+RecipRado.PP.f2_exact_of_rho : ∀ (p m : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      1 ≤ m →
+        49 ≤ p ^ m →
+          p ^ m % 6 = 1 →
+            RecipRado.PP.rho (p ^ m) = (p ^ m - 1) / 2 →
+              ∀ (N : ℕ), RecipRado.Forces (p ^ m) N ↔ 3 * (p ^ m) ^ 2 + (p ^ m - 1) / 2 ≤ N
+'RecipRado.PP.f2_exact_of_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecipRado.PP.f2_mod6_1_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+- PrimePower/Cond.lean: upper_mod6_1, f2_mod6_1_bounds, f2_exact_of_rho.
+
+추가 검사 6 (AI Assistant, 2026-12-22, ρ 상한)
+
+lake build RecipRado : 오류 없음 (18851 jobs)
+
+RecipRado.PP.rho_pp_le : ∀ (p m j : ℕ),
+  Nat.Prime p → 3 ≤ p → 1 ≤ j → j ∣ m → j < m → RecipRado.PP.rho (p ^ m) * (p ^ j - 1) ≤ 3 * p ^ j * (p ^ (m - j) - 1)
+'RecipRado.PP.rho_pp_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+RecipRado.PP.rho_even_pow : ∀ (p j : ℕ), Nat.Prime p → 3 ≤ p → 1 ≤ j → RecipRado.PP.rho (p ^ (2 * j)) ≤ 3 * p ^ j
+'RecipRado.PP.rho_even_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+- PrimePower/Rho.lean: redSol_ns, rho_le_ns, rho_pp_le, rho_even_pow 추가.

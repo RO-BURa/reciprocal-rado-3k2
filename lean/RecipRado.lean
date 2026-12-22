@@ -168,3 +168,4 @@ import RecipRado.PrimePower.ExactAll
 import RecipRado.PrimePower.Final
 import RecipRado.PrimePower.Summary
 import RecipRado.PrimePower.Rho
+import RecipRado.PrimePower.Cond
