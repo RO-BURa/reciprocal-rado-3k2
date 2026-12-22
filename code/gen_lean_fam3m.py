@@ -1,4 +1,5 @@
-# Generate RecipRado/General/Fam3m.lean: case H for k = 3m (3 ∤ m, m odd, m ≥ 2000).
+import sys
+# Generate RecipRado/General/Fam3m.lean: case H for k = 3m (3 ∤ m, m odd, m ≥ 130).
 import json
 from fractions import Fraction as F
 from math import lcm
@@ -30,14 +31,14 @@ for i,r in enumerate(rows):
     c,a,j1,j2=r['c'],r['a'],r['j1'],r['j2']
     # identity check (in Q): a/c + n1/(j1 m) + n2/(j2 m) + 2m/(27 m^2) = 1/3
     out.append(f"""
-theorem fam3m_{i} {{c : ℕ → Bool}} {{m n₁ n₂ : ℕ}} (hm : 2000 ≤ m)
+theorem fam3m_{i} {{c : ℕ → Bool}} {{m n₁ n₂ : ℕ}} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : {nat_eq(r['D1'],r['P1'],r['Q1'],'n₁')}) (h2 : {nat_eq(r['D2'],r['P2'],r['Q2'],'n₂')})
     (cc : c {c} = c 3) (c1 : c ({j1} * m) = c 3) (c2 : c ({j2} * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [({a}, {c}), (n₁, {j1} * m), (n₂, {j2} * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -106,7 +107,7 @@ for i,r in enumerate(rows):
     exact fam3m_{i} (n₁ := {'w1 - '+str(t1) if t1>=0 else 'w1 + '+str(-t1)}) (n₂ := {'w2 - '+str(t2) if t2>=0 else 'w2 + '+str(-t2)}) hm h (by omega) (by omega) cc
       (by simpa using B{r['j1']}) (by simpa using B{r['j2']}) c3""")
 out.append(f"""
-theorem fam3m_final {{c : ℕ → Bool}} {{m : ℕ}} (hm : 2000 ≤ m) (hodd : m % 2 = 1) (h3 : m % 3 ≠ 0)
+theorem fam3m_final {{c : ℕ → Bool}} {{m : ℕ}} (hm : 130 ≤ m) (hodd : m % 2 = 1) (h3 : m % 3 ≠ 0)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (c27 : c 27 = c 3) (c54 : c 54 = c 3) (B1 : c (1 * m) = c 3) (B2 : c (2 * m) = c 3)
     (B3 : c (3 * m) = c 3) (B4 : c (4 * m) = c 3) (B6 : c (6 * m) = c 3)
@@ -118,5 +119,5 @@ for i,(r,cs) in enumerate(zip(rows,cases)):
     cs=cs.replace(' cc\n',f" {'c27' if r['c']==27 else 'c54'}\n")
     out.append(cs)
 out.append("\nend RecipRado.Gen\n")
-open('/tmp/lean/proj/RecipRado/General/Fam3m.lean','w').write('\n'.join(out))
+open(sys.argv[1] if len(sys.argv) > 1 else '../lean/RecipRado/General/Fam3m.lean','w').write('\n'.join(out))
 print('ok')

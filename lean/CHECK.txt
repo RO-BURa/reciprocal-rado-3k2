@@ -1,7 +1,7 @@
 검사 결과 (AI Assistant, 2026-12-22)
 
 toolchain leanprover/lean4:v4.37.0-rc2, Mathlib rev f5b7d335d253ead4ba240b0748f9eb3c2f4855a3
-lake build RecipRado : 오류 없음 (25885 jobs; K*.lean 3733개 + Basic + Lower + Summary + General/*)
+lake build RecipRado : 오류 없음 (처음 판 25885 jobs; K*.lean 3733개 + Basic + Lower + Summary + General/*. 아래 추가 검사 4에서 k별 증명서를 161개로 줄였다)
 
 #check @RecipRado.f2_odd
   RecipRado.f2_odd : ∀ (k : ℕ), 4 ≤ k → k % 2 = 1 → ¬IsPrimePow k →
@@ -10,21 +10,104 @@ lake build RecipRado : 오류 없음 (25885 jobs; K*.lean 3733개 + Basic + Lowe
   [propext, Classical.choice, Quot.sound]
 #print axioms RecipRado.lower
   [propext, Classical.choice, Quot.sound]
-RecipRado.oddNonPP.length = 3733  (15 ≤ k ≤ 10001, k 홀수, 소수 거듭제곱 아님)
+RecipRado.oddNonPP.length = 161  (15 ≤ k ≤ 549, k 홀수, 소수 거듭제곱 아님; 처음 판은 3733, k ≤ 10001)
 
 소스에 sorry, admit, native_decide, axiom 선언 없음. 계산 검사는 decide / decide +kernel.
 
 구성
 - Basic.lean: Forces 정의, 증명서 검사기와 건전성.
 - Lower.lean: 하한 f₂(k) ≥ 3k² (k ≥ 3).
-- K15~K10001.lean, Summary.lean: k ≤ 10001의 k별 증명서 (oddNonPP_eq로 목록 = 홀수·비소수거듭제곱 판정).
+- K15~K549.lean, Summary.lean: k ≤ 549의 k별 증명서 (oddNonPP_eq로 목록 = 홀수·비소수거듭제곱 판정).
 - General/Frame.lean: NoSol, 단색 해 보조정리, (★).
 - General/Ladder.lean: 환원 경우 iv (사다리 귀납, 모든 홀수 k ≥ 5).
 - General/Red1.lean, Red3.lean: 환원 경우 ii, i_b, iii (k mod 4별, code/gen_lean_reduction.py로 생성).
-- General/Reduction.lean: 환원 정리 (홀수 k ≥ 5001이면 경우 H).
+- General/Reduction.lean: 환원 정리 (홀수 k ≥ 49이면 경우 H; Red1/Red3를 낮은 임계값으로 다시 생성).
 - General/CaseH.lean: 경우 H의 (★) 색, 빨강 엔진.
 - General/ModAux.lean: A, B 존재 (Bezout).
 - General/LemmaG.lean: 보조정리 G (q ≥ 13, m > q, 서로소).
 - General/Small.lean, Small57.lean: q = 11, 9, 7, 5.
 - General/Fam3m.lean, Lemma3.lean: k = 3m (3 ∤ m), 마지막 항등식 12벌, m mod 270 전수 decide.
 - General/Main.lean: 최종 정리 f2_odd (서로소 분해의 작은 쪽 a로 경우 나누기).
+
+
+추가 검사 (AI Assistant, 2026-12-22, 소수 거듭제곱)
+
+lake build RecipRado : 오류 없음 (25985 jobs)
+
+#check @RecipRado.f2_odd_bounds
+  RecipRado.f2_odd_bounds : ∀ (k : ℕ),
+    5 ≤ k → k % 2 = 1 → ¬RecipRado.Forces k (3 * k * k - 1) ∧ RecipRado.Forces k (3 * k ^ 2 + 3 * k)
+#print axioms RecipRado.f2_odd_bounds
+  [propext, Classical.choice, Quot.sound]
+#check @RecipRado.f2_odd_le_six
+  RecipRado.f2_odd_le_six : ∀ (k : ℕ), 3 ≤ k → k % 2 = 1 → RecipRado.Forces k (6 * k ^ 2)
+#print axioms RecipRado.f2_odd_le_six
+  [propext, Classical.choice, Quot.sound]
+#print axioms RecipRado.f2_odd
+  [propext, Classical.choice, Quot.sound]
+
+소스에 sorry, admit, native_decide, axiom 선언 없음.
+
+구성 (PrimePower)
+- General/Double.lean: 2배 축소, forces_six (홀수 k ≥ 49면 Forces k (6k²)).
+- PrimePower/Quadratic.lean: f2_odd_le_six (홀수 k ≥ 3).
+- PrimePower/Fam/Fam*.lean (14개): k mod 36 나머지류별 매개변수 증명서 (경우 H에서 w(k) 모순).
+- PrimePower/Upper.lean: 환원 정리와 합쳐 Forces k w(k) (나머지류별 upper_Fam*).
+- PrimePower/Final.lean: f2_odd_upper_linear, f2_odd_bounds.
+- PrimePower/Exact/E*.lean: 정확한 상한 Forces k f₂(k) (k = 9, 11, 13, 17, 19, 23, 25, 27, 29, 31, 37, 41, 43, 47).
+- PrimePower/Small/S*.lean: k = 3, 5, 7은 Forces k f₂(k), 나머지는 Forces k (6k²).
+
+추가 검사 2 (AI Assistant, 2026-12-22, 소수 거듭제곱 하한)
+
+lake build RecipRado : 오류 없음 (25991 jobs)
+
+RecipRado.PP.f2_pp_bounds : ∀ (p m : ℕ),
+  Nat.Prime p →
+    5 ≤ p →
+      1 ≤ m → ¬RecipRado.Forces (p ^ m) (3 * (p ^ m) ^ 2 + 2) ∧ RecipRado.Forces (p ^ m) (3 * (p ^ m) ^ 2 + 3 * p ^ m)
+'RecipRado.PP.f2_pp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+RecipRado.PP.f2_pp3_bounds : ∀ (m : ℕ),
+  2 ≤ m → ¬RecipRado.Forces (3 ^ m) (3 * (3 ^ m) ^ 2 + 3) ∧ RecipRado.Forces (3 ^ m) (3 * (3 ^ m) ^ 2 + 3 * 3 ^ m)
+'RecipRado.PP.f2_pp3_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+소스에 sorry, admit, native_decide, axiom 선언 없음.
+
+구성 (하한)
+- PrimePower/PInt.lean: p진 정수(분모가 p로 안 나누어지는 유리수)와 p^m/x 보조정리.
+- PrimePower/LowerPP.lean: 크기 보조정리 deficit, lower_frame(색칠 파랑 [3,3k-1]∪{3k²}), lower_pp_ge5, lower_pp_3.
+- PrimePower/Summary.lean: f2_pp_bounds, f2_pp3_bounds (하한과 선형 상한 묶음).
+
+추가 검사 3 (AI Assistant, 2026-12-22, ρ 하한)
+
+lake build RecipRado : 오류 없음 (25993 jobs)
+
+RecipRado.PP.f2_ge_rho : ∀ (p m : ℕ),
+  Nat.Prime p → 5 ≤ p → 1 ≤ m → ∀ T < RecipRado.PP.rho (p ^ m), ¬RecipRado.Forces (p ^ m) (3 * (p ^ m) ^ 2 + T)
+'RecipRado.PP.f2_ge_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+RecipRado.PP.rho_le : ∀ (p m : ℕ), Nat.Prime p → 5 ≤ p → 1 ≤ m → RecipRado.PP.rho (p ^ m) ≤ p ^ m - 2
+RecipRado.PP.lower_rho : ∀ (p m T : ℕ),
+  Nat.Prime p →
+    3 ≤ p → 1 ≤ m → T < RecipRado.PP.rho (p ^ m) → T < p ^ m → ¬RecipRado.Forces (p ^ m) (3 * (p ^ m) ^ 2 + T)
+'RecipRado.PP.lower_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+- PrimePower/Rho.lean: RedSol, rho, redSol_a/b/d(명시 해), rho_le, lower_rho, f2_ge_rho.
+
+추가 검사 4 (AI Assistant, 2026-12-22, k별 증명서 범위 축소)
+
+lake build RecipRado : 오류 없음 (18849 jobs)
+
+RecipRado.f2_odd : ∀ (k : ℕ), 4 ≤ k → k % 2 = 1 → ¬IsPrimePow k → ∀ (N : ℕ), RecipRado.Forces k N ↔ 3 * k * k ≤ N
+'RecipRado.f2_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecipRado.f2_odd_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecipRado.PP.f2_ge_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RecipRado.PP.f2_pp_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+161
+
+바꾼 것
+- General/Small57.lean: lemma5는 m ≥ 30, lemma7은 m ≥ 72 (예전 1000). code/gen_lean_q57.py로 다시 생성, 출력이 파일과 같음.
+- General/Small.lean: lemma11은 m ≥ 50 (예전 455).
+- General/Fam3m.lean, Lemma3.lean: m ≥ 130 (예전 2000). code/gen_lean_fam3m.py로 다시 생성, 출력이 파일과 같음.
+- General/Main.lean: 경계 k ≤ 549 (예전 10001).
+- Summary.lean: oddNonPP = [15, 549]의 홀수·비소수거듭제곱 161개 (code/mksummary.py, 출력이 파일과 같음). K551~K10001.lean 3572개 삭제.
+
+소스에 sorry, admit, native_decide, axiom 선언 없음.

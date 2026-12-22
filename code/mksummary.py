@@ -1,12 +1,11 @@
-# Write Summary.lean for all k with certificates; oddNonPP = all odd non-prime-powers in [15, K] (K = largest contiguous bound)
+# Write Summary.lean: oddNonPP = all odd non-prime-powers in [15, K], K = 549 (the general argument covers k > 549)
+import sys
 import glob, re, os
 from sympy import factorint
-ks=sorted(int(re.search(r'K(\d+)\.lean',f).group(1)) for f in glob.glob('/tmp/lean/proj/RecipRado/K*.lean'))
+ks=sorted(int(re.search(r'K(\d+)\.lean',f).group(1)) for f in glob.glob('../lean/RecipRado/K*.lean'))
 allodd=[k for k in range(15,20002,2) if len(factorint(k))>1]
-K=15
-for k in allodd:
-    if k in ks: K=k
-    else: break
+K=549
+assert all(k in ks for k in allodd if k<=K)
 lst=[k for k in allodd if k<=K]
 imports='\n'.join(f'import RecipRado.K{k}' for k in lst)
 src=f"""{imports}
@@ -20,15 +19,15 @@ set_option maxRecDepth 100000
 namespace RecipRado
 
 /-- The odd non-prime-power k in [15, {K}]. -/
-def oddNonPP : List ℕ := {lst}
+def oddNonPP : List ℕ := [{', '.join(map(str,lst))}]
 
 theorem f2_oddNonPP_all :
     oddNonPP.Forall (fun k => ∀ N : ℕ, Forces k N ↔ 3 * k * k ≤ N) :=
   ⟨{', '.join(f'RecipRado.K{k}.f2' for k in lst)}⟩
 
-/-- Small coprime split test (the smaller factor of a coprime split of `k ≤ 10001` is `≤ 100`). -/
+/-- Small coprime split test (the smaller factor of a coprime split of `k ≤ {K}` is `≤ 23`). -/
 def ppFreeSmall (k : ℕ) : Bool :=
-  (List.range 101).any (fun a => decide (1 < a) && k % a == 0 && Nat.gcd a (k / a) == 1 &&
+  (List.range 24).any (fun a => decide (1 < a) && k % a == 0 && Nat.gcd a (k / a) == 1 &&
     decide (1 < k / a) && decide (a < k / a))
 
 theorem oddNonPP_eq : oddNonPP = (List.range {K+1}).filter
@@ -39,5 +38,5 @@ theorem f2_oddNonPP (k : ℕ) (hk : k ∈ oddNonPP) (N : ℕ) : Forces k N ↔ 3
 
 end RecipRado
 """
-open('/tmp/lean/proj/RecipRado/Summary.lean','w').write(src)
+open(sys.argv[1] if len(sys.argv) > 1 else '../lean/RecipRado/Summary.lean','w').write(src)
 print('K =',K,'count',len(lst))

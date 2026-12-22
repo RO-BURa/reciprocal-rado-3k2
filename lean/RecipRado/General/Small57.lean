@@ -20,13 +20,13 @@ theorem sum3_q5 (A B r0 r1 R m : ℚ) (hm : m ≠ 0)
   rw [this]; field_simp; ring
 
 set_option maxHeartbeats 4000000 in
-theorem lemma5 {c : ℕ → Bool} {m : ℕ} (hm : 1000 ≤ m) (hcop : Nat.Coprime 5 m)
+theorem lemma5 {c : ℕ → Bool} {m : ℕ} (hm : 30 ≤ m) (hcop : Nat.Coprime 5 m)
     (h : NoSol c (5 * m) (3 * (5 * m) ^ 2))
     (e2 : c 2 = c 1) (e3 : c 3 ≠ c 1) (e4 : c 4 ≠ c 1) : False := by
   have hk : 2 ≤ 5 * m := by omega
-  have hbig : ∀ x, x ≤ 2000 * (5 * m) → x ≤ 3 * (5 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 50 * (5 * m) → x ≤ 3 * (5 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (5 * m) ≤ 3 * (5 * m) ^ 2 := by nlinarith
+    have : 50 * (5 * m) ≤ 3 * (5 * m) ^ 2 := by nlinarith
     omega
   have cq2 : c 25 ≠ c 1 :=
     red_engine hk h e2 e3 e4 (t := 25) (g := 5) (d := 5) (a := 12 * m) (j := 1) (by norm_num)
@@ -47,6 +47,7 @@ theorem lemma5 {c : ℕ → Bool} {m : ℕ} (hm : 1000 ≤ m) (hcop : Nat.Coprim
     omega
   have hAm : A * m ≤ 4 * m := Nat.mul_le_mul_right _ (by omega)
   have hAm1 : m ≤ A * m := Nat.le_mul_of_pos_left _ (by omega)
+  have hAm2 : A * 30 ≤ A * m := Nat.mul_le_mul_left _ (by omega)
   have hlow : A + B + (m - R0) ≤ m := by
     have : 25 * (A + B) ≤ 25 * R0 := by
       rw [← hR0]; have : 3 * A * m = 3 * (A * m) := by ring
@@ -101,13 +102,13 @@ theorem sum3_q7 (A B r0 r1 r2 R m : ℚ) (hm : m ≠ 0)
   rw [this]; field_simp; ring
 
 set_option maxHeartbeats 4000000 in
-theorem lemma7 {c : ℕ → Bool} {m : ℕ} (hm : 1000 ≤ m) (hcop : Nat.Coprime 7 m)
+theorem lemma7 {c : ℕ → Bool} {m : ℕ} (hm : 72 ≤ m) (hcop : Nat.Coprime 7 m)
     (h : NoSol c (7 * m) (3 * (7 * m) ^ 2))
     (e2 : c 2 = c 1) (e3 : c 3 ≠ c 1) (e4 : c 4 ≠ c 1) : False := by
   have hk : 2 ≤ 7 * m := by omega
-  have hbig : ∀ x, x ≤ 2000 * (7 * m) → x ≤ 3 * (7 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 50 * (7 * m) → x ≤ 3 * (7 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (7 * m) ≤ 3 * (7 * m) ^ 2 := by nlinarith
+    have : 50 * (7 * m) ≤ 3 * (7 * m) ^ 2 := by nlinarith
     omega
   obtain ⟨_, _, h3k, h4k, _⟩ := caseH_star hk h e2 e3 e4
   have hm0 : (m : ℚ) ≠ 0 := by exact_mod_cast (show m ≠ 0 by omega)
@@ -192,6 +193,7 @@ theorem lemma7 {c : ℕ → Bool} {m : ℕ} (hm : 1000 ≤ m) (hcop : Nat.Coprim
     omega
   have hAm : A * m ≤ 6 * m := Nat.mul_le_mul_right _ (by omega)
   have hAm1 : m ≤ A * m := Nat.le_mul_of_pos_left _ (by omega)
+  have hAm2 : A * 72 ≤ A * m := Nat.mul_le_mul_left _ (by omega)
   have hlow : A + B + (m - R0) ≤ m := by
     have : 49 * (A + B) ≤ 49 * R0 := by
       rw [← hR0]; have : 3 * A * m = 3 * (A * m) := by ring

@@ -10,14 +10,14 @@ set_option maxRecDepth 100000
 namespace RecipRado.Gen
 
 
-theorem fam3m_0 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_0 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 45 * n₁ = 7 * m + 5) (h2 : 45 * n₂ + 50 = 38 * m)
     (cc : c 27 = c 3) (c1 : c (1 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(1, 27), (n₁, 1 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -51,14 +51,14 @@ theorem fam3m_0 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_1 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_1 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 27 * n₁ = 1 * m + 46) (h2 : 27 * n₂ + 100 = 26 * m)
     (cc : c 27 = c 3) (c1 : c (2 * m) = c 3) (c2 : c (4 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(2, 27), (n₁, 2 * m), (n₂, 4 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -92,14 +92,14 @@ theorem fam3m_1 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_2 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_2 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 45 * n₁ = 1 * m + 32) (h2 : 45 * n₂ + 212 = 44 * m)
     (cc : c 27 = c 3) (c1 : c (1 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(4, 27), (n₁, 1 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -133,14 +133,14 @@ theorem fam3m_2 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_3 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_3 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 9 * n₁ = 2 * m + 64) (h2 : 9 * n₂ + 100 = 7 * m)
     (cc : c 27 = c 3) (c1 : c (4 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(4, 27), (n₁, 4 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -174,14 +174,14 @@ theorem fam3m_3 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_4 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_4 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 9 * n₁ = 1 * m + 46) (h2 : 9 * n₂ + 64 = 8 * m)
     (cc : c 27 = c 3) (c1 : c (3 * m) = c 3) (c2 : c (4 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(2, 27), (n₁, 3 * m), (n₂, 4 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -215,14 +215,14 @@ theorem fam3m_4 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_5 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_5 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 27 * n₁ = 5 * m + 19) (h2 : 27 * n₂ + 46 = 22 * m)
     (cc : c 27 = c 3) (c1 : c (2 * m) = c 3) (c2 : c (4 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(1, 27), (n₁, 2 * m), (n₂, 4 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -256,14 +256,14 @@ theorem fam3m_5 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_6 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_6 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 18 * n₁ = 7 * m + 5) (h2 : 18 * n₂ + 23 = 11 * m)
     (cc : c 27 = c 3) (c1 : c (2 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(1, 27), (n₁, 2 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -297,14 +297,14 @@ theorem fam3m_6 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_7 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_7 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 45 * n₁ = 4 * m + 41) (h2 : 45 * n₂ + 266 = 41 * m)
     (cc : c 54 = c 3) (c1 : c (1 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(5, 54), (n₁, 1 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -338,14 +338,14 @@ theorem fam3m_7 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_8 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_8 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 27 * n₁ = 7 * m + 19) (h2 : 27 * n₂ + 46 = 20 * m)
     (cc : c 54 = c 3) (c1 : c (2 * m) = c 3) (c2 : c (4 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(1, 54), (n₁, 2 * m), (n₂, 4 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -379,14 +379,14 @@ theorem fam3m_8 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_9 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_9 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 9 * n₁ = 7 * m + 19) (h2 : 9 * n₂ + 28 = 2 * m)
     (cc : c 54 = c 3) (c1 : c (3 * m) = c 3) (c2 : c (4 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(1, 54), (n₁, 3 * m), (n₂, 4 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -420,14 +420,14 @@ theorem fam3m_9 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_10 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_10 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 9 * n₁ = 2 * m + 59) (h2 : 9 * n₂ + 122 = 7 * m)
     (cc : c 54 = c 3) (c1 : c (3 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(7, 54), (n₁, 3 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -461,14 +461,14 @@ theorem fam3m_10 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
     · exact c3
 
 
-theorem fam3m_11 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 2000 ≤ m)
+theorem fam3m_11 {c : ℕ → Bool} {m n₁ n₂ : ℕ} (hm : 130 ≤ m)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (h1 : 9 * n₁ = 8 * m + 82) (h2 : 9 * n₂ + 127 = 1 * m)
     (cc : c 54 = c 3) (c1 : c (4 * m) = c 3) (c2 : c (6 * m) = c 3)
     (c3 : c (3 * (3 * m) ^ 2) = c 3) : False := by
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   apply sol h 3 [(5, 54), (n₁, 4 * m), (n₂, 6 * m), (2 * m, 3 * (3 * m) ^ 2)]
     (by norm_num) (hbig _ (by omega))
@@ -513,7 +513,7 @@ theorem fam3m_cover (x : ℕ) (hx : x < 270) (h2 : x % 2 = 1) (h3 : x % 3 ≠ 0)
   simpa [fam3m_condB, or_assoc] using this
 
 
-theorem fam3m_final {c : ℕ → Bool} {m : ℕ} (hm : 2000 ≤ m) (hodd : m % 2 = 1) (h3 : m % 3 ≠ 0)
+theorem fam3m_final {c : ℕ → Bool} {m : ℕ} (hm : 130 ≤ m) (hodd : m % 2 = 1) (h3 : m % 3 ≠ 0)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (c27 : c 27 = c 3) (c54 : c 54 = c 3) (B1 : c (1 * m) = c 3) (B2 : c (2 * m) = c 3)
     (B3 : c (3 * m) = c 3) (B4 : c (4 * m) = c 3) (B6 : c (6 * m) = c 3)

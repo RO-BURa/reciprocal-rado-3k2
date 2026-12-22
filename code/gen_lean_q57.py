@@ -1,3 +1,4 @@
+import sys
 # Generate RecipRado/General/Small57.lean: case H for k = q m, q in {5, 7} (s = q - 1).
 q2forcing = {
 5: """  have cq2 : c 25 ≠ c 1 :=
@@ -69,6 +70,8 @@ q2forcing = {
     · rw [c7k, e2]
     · rw [c42k, e2]
 """}
+MMIN = {5: 30, 7: 72}  # smallest m for which the size inequalities hold
+
 def gen(q):
     s=q-1; q2=q*q; D3=4*q-4; D6=2*q-4; D12=q-4
     lev3 = (q==7)
@@ -133,13 +136,13 @@ theorem sum3_q{q} (A B r0 r1 R m : ℚ) (hm : m ≠ 0)
 """
     return lem + f"""
 set_option maxHeartbeats 4000000 in
-theorem lemma{q} {{c : ℕ → Bool}} {{m : ℕ}} (hm : 1000 ≤ m) (hcop : Nat.Coprime {q} m)
+theorem lemma{q} {{c : ℕ → Bool}} {{m : ℕ}} (hm : {MMIN[q]} ≤ m) (hcop : Nat.Coprime {q} m)
     (h : NoSol c ({q} * m) (3 * ({q} * m) ^ 2))
     (e2 : c 2 = c 1) (e3 : c 3 ≠ c 1) (e4 : c 4 ≠ c 1) : False := by
   have hk : 2 ≤ {q} * m := by omega
-  have hbig : ∀ x, x ≤ 2000 * ({q} * m) → x ≤ 3 * ({q} * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 50 * ({q} * m) → x ≤ 3 * ({q} * m) ^ 2 := by
     intro x hx
-    have : 2000 * ({q} * m) ≤ 3 * ({q} * m) ^ 2 := by nlinarith
+    have : 50 * ({q} * m) ≤ 3 * ({q} * m) ^ 2 := by nlinarith
     omega
 {q2forcing[q]}  obtain ⟨ck, _, _, _, ck2⟩ := caseH_star hk h e2 e3 e4
   have c3m : c (3 * m) ≠ c 1 :=
@@ -157,6 +160,7 @@ theorem lemma{q} {{c : ℕ → Bool}} {{m : ℕ}} (hm : 1000 ≤ m) (hcop : Nat.
     omega
   have hAm : A * m ≤ {q-1} * m := Nat.mul_le_mul_right _ (by omega)
   have hAm1 : m ≤ A * m := Nat.le_mul_of_pos_left _ (by omega)
+  have hAm2 : A * {MMIN[q]} ≤ A * m := Nat.mul_le_mul_left _ (by omega)
   have hlow : A + B + (m - R0) ≤ m := by
     have : {q2} * (A + B) ≤ {q2} * R0 := by
       rw [← hR0]; have : 3 * A * m = 3 * (A * m) := by ring
@@ -195,4 +199,4 @@ Author: AI Assistant -/
 
 namespace RecipRado.Gen
 """
-open('/tmp/lean/proj/RecipRado/General/Small57.lean','w').write(HEADER+gen(5)+gen(7)+'\nend RecipRado.Gen\n')
+open(sys.argv[1] if len(sys.argv) > 1 else '../lean/RecipRado/General/Small57.lean','w').write(HEADER+gen(5)+gen(7)+'\nend RecipRado.Gen\n')

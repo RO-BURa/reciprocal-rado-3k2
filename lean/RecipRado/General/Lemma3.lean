@@ -1,17 +1,17 @@
 import RecipRado.General.Fam3m
 
-/-! Case H for `k = 3m` with `3 ∤ m` (m odd, m ≥ 2000).  Author: AI Assistant -/
+/-! Case H for `k = 3m` with `3 ∤ m` (m odd, m ≥ 130).  Author: AI Assistant -/
 
 namespace RecipRado.Gen
 
 set_option maxHeartbeats 4000000 in
-theorem lemma3 {c : ℕ → Bool} {m : ℕ} (hm : 2000 ≤ m) (hodd : m % 2 = 1) (h3 : m % 3 ≠ 0)
+theorem lemma3 {c : ℕ → Bool} {m : ℕ} (hm : 130 ≤ m) (hodd : m % 2 = 1) (h3 : m % 3 ≠ 0)
     (h : NoSol c (3 * m) (3 * (3 * m) ^ 2))
     (e2 : c 2 = c 1) (e3 : c 3 ≠ c 1) (e4 : c 4 ≠ c 1) : False := by
   have hk : 2 ≤ 3 * m := by omega
-  have hbig : ∀ x, x ≤ 2000 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
+  have hbig : ∀ x, x ≤ 30 * (3 * m) → x ≤ 3 * (3 * m) ^ 2 := by
     intro x hx
-    have : 2000 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
+    have : 30 * (3 * m) ≤ 3 * (3 * m) ^ 2 := by nlinarith
     omega
   obtain ⟨ck, c2k, h3k, _, ck2⟩ := caseH_star hk h e2 e3 e4
   have c9 : c 9 ≠ c 1 :=

@@ -3,7 +3,7 @@ import RecipRado.General.Reduction
 import RecipRado.General.Lemma3
 
 /-! Main theorem: for every odd `k ≥ 4` that is not a prime power, `f₂(k) = 3k²`.
-`k ≤ 10001`: per-k certificates (`RecipRado.Summary`); `k > 10001`: the general argument
+`k ≤ 549`: per-k certificates (`RecipRado.Summary`); `k > 549`: the general argument
 (reduction to case H, then Lemma G / q = 3, 5, 7, 9, 11 by the smaller factor of a coprime split).
 Author: AI Assistant -/
 
@@ -32,7 +32,7 @@ theorem coprime_split_of_not_pp {k : ℕ} (hk : 1 < k) (h : ¬ IsPrimePow k) :
   · exact Nat.Coprime.pow_left e (Nat.coprime_ordCompl hpp (by omega))
   · exact Nat.mul_div_cancel' (Nat.ordProj_dvd k p)
 
-theorem upper_large {k : ℕ} (hk : 10001 < k) (hodd : k % 2 = 1) {a b : ℕ} (ha : 1 < a)
+theorem upper_large {k : ℕ} (hk : 549 < k) (hodd : k % 2 = 1) {a b : ℕ} (ha : 1 < a)
     (hab : a < b) (hcop : Nat.Coprime a b) (hkab : a * b = k) : Forces k (3 * k ^ 2) := by
   apply forces_of_noSol
   intro c h
@@ -44,7 +44,7 @@ theorem upper_large {k : ℕ} (hk : 10001 < k) (hodd : k % 2 = 1) {a b : ℕ} (h
   have hab2 : a * a < a * b := Nat.mul_lt_mul_of_pos_left hab (by omega)
   by_cases h13 : 13 ≤ a
   · exact lemmaG h13 hab hcop h e2 e3 e4
-  · have hb : 10001 < a * b := hk
+  · have hb : 549 < a * b := hk
     interval_cases a <;> simp at haodd
     · -- a = 3
       have h3 : b % 3 ≠ 0 := by
@@ -57,14 +57,14 @@ theorem upper_large {k : ℕ} (hk : 10001 < k) (hodd : k % 2 = 1) {a b : ℕ} (h
     · exact lemma9 (by omega) hcop h e2 e3 e4
     · exact lemma11 (by omega) hcop h e2 e3 e4
 
-theorem mem_oddNonPP {k : ℕ} (hk : k ≤ 10001) (h15 : 15 ≤ k) (hodd : k % 2 = 1) {a b : ℕ}
+theorem mem_oddNonPP {k : ℕ} (hk : k ≤ 549) (h15 : 15 ≤ k) (hodd : k % 2 = 1) {a b : ℕ}
     (ha : 1 < a) (hab : a < b) (hcop : Nat.Coprime a b) (hkab : a * b = k) : k ∈ oddNonPP := by
   rw [oddNonPP_eq, List.mem_filter]
   refine ⟨List.mem_range.mpr (by omega), ?_⟩
   have hb0 : 0 < b := by omega
-  have ha100 : a < 101 := by
+  have ha100 : a < 24 := by
     by_contra hc
-    have : 101 * 101 ≤ a * b := Nat.mul_le_mul (by omega) (by omega)
+    have : 24 * 24 ≤ a * b := Nat.mul_le_mul (by omega) (by omega)
     omega
   have hdiv : k / a = b := by rw [← hkab]; exact Nat.mul_div_cancel_left b (by omega)
   have hmod : k % a = 0 := by rw [← hkab]; simp
@@ -96,7 +96,7 @@ theorem f2_odd (k : ℕ) (hk : 4 ≤ k) (hodd : k % 2 = 1) (hpp : ¬ IsPrimePow 
       have : a = 3 := by omega
       subst this; norm_num at hcop
     have h15 : 15 ≤ k := by rw [← hkab]; nlinarith
-    by_cases hsmall : k ≤ 10001
+    by_cases hsmall : k ≤ 549
     · exact (f2_oddNonPP k (mem_oddNonPP hsmall h15 hodd ha hab hcop hkab) (3 * k * k)).mpr le_rfl
     · have := upper_large (by omega) hodd ha hab hcop hkab
       rwa [show 3 * k ^ 2 = 3 * k * k by ring] at this

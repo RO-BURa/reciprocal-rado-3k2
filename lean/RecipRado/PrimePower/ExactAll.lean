@@ -1,0 +1,14 @@
+import RecipRado.PrimePower.Exact.E11
+import RecipRado.PrimePower.Exact.E13
+import RecipRado.PrimePower.Exact.E17
+import RecipRado.PrimePower.Exact.E19
+import RecipRado.PrimePower.Exact.E23
+import RecipRado.PrimePower.Exact.E25
+import RecipRado.PrimePower.Exact.E27
+import RecipRado.PrimePower.Exact.E29
+import RecipRado.PrimePower.Exact.E31
+import RecipRado.PrimePower.Exact.E37
+import RecipRado.PrimePower.Exact.E41
+import RecipRado.PrimePower.Exact.E43
+import RecipRado.PrimePower.Exact.E47
+import RecipRado.PrimePower.Exact.E9

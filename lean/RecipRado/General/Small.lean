@@ -28,7 +28,7 @@ theorem sum6_11 (A B r0 r1 r2 R m : ℚ) (hm : m ≠ 0)
   rw [this]; field_simp; ring
 
 set_option maxHeartbeats 2000000 in
-theorem lemma11 {c : ℕ → Bool} {m : ℕ} (hm : 455 ≤ m) (hcop : Nat.Coprime 11 m)
+theorem lemma11 {c : ℕ → Bool} {m : ℕ} (hm : 50 ≤ m) (hcop : Nat.Coprime 11 m)
     (h : NoSol c (11 * m) (3 * (11 * m) ^ 2))
     (e2 : c 2 = c 1) (e3 : c 3 ≠ c 1) (e4 : c 4 ≠ c 1) : False := by
   have hk : 2 ≤ 11 * m := by omega

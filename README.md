@@ -1,4 +1,4 @@
-# 역수 Rado 수 f₂(k) = 3k²
+# 역수 Rado 수 f₂(k): 3k²와 소수 거듭제곱
 
 Made with AI assistance.
 
@@ -8,6 +8,16 @@ Made with AI assistance.
 짝수 k는 공개 Lean 결과(아래)를 인용한다. 두 저장소의 `Forces` 정의는 같다.
 AI 독립 검토 1회를 거쳤고, 사람 검토 전이다.
 
+**소수 거듭제곱 k (`primepower/`, 2026-12-22 추가):** 홀수 k ≥ 5 전부에서 3k² ≤ f₂(k) ≤ 3k² + 3k를 Lean으로 증명했다
+(`RecipRado.f2_odd_bounds`, 표준 공리만). k ≡ 1 (mod 6)이면 상한은 3k² + (k−1)/2이다.
+짝수 결과와 합치면 모든 k ≥ 4에서 f₂(k) = 3k² + O(k)이다(원 논문 열린 문제 5.3, 이차 상한).
+하한도 올렸다: p ≥ 5면 f₂(p^m) ≥ 3p^{2m} + 3, m ≥ 2면 f₂(3^m) ≥ 3^{2m+1} + 4 (Lean `RecipRado.PP.f2_pp_bounds`, `f2_pp3_bounds`, 원 논문은 3k² + 1, 열린 문제 5.2).
+손증명으로는 f₂(p^m) − 3p^{2m}이 p → ∞에서 한없이 커진다(`primepower/lower_bound.md`).
+일반 하한 f₂(k) ≥ 3k² + ρ(k)도 Lean이다(p ≥ 5, `RecipRado.PP.f2_ge_rho`). f₂(k) = 3k² + ρ(k)의 상한 쪽은 일반 k에서 열려 있다(`primepower/general_formula.md`).
+정확한 값은 k ≤ 47의 소수 거듭제곱에서 Lean 상한 + 완전 탐색 하한으로 구했다(27, 29, 31, 37, 41, 43, 47은 새 값).
+계산한 모든 k에서 f₂(k) = 3k² + ρ(k) (ρ: 3k² 위 첫 '빨강 막힘' 수)이고, 이것을 추측으로 남긴다. 자세한 내용은 `primepower/README.md`.
+이 작업에서 환원 정리의 Lean 임계값을 5001에서 49로 낮췄다(`General/Red1.lean`, `Red3.lean`, `Reduction.lean`).
+
 ## English summary
 
 f₂(k) is the 2-colour Rado number of 1/x₁ + ⋯ + 1/x_k = 1/y (values may repeat).
@@ -16,11 +26,23 @@ that is not an odd prime power. Even k ≥ 4 was formalised in Lean by Cameron-L
 (number-theory/unit-fractions). This repository gives a computer-assisted proof of the remaining odd case
 (`full_proof.md`): a reduction to one colour pattern, an infinite family k = 3m, a general lemma for
 k = q·m with a coprime factor q ≥ 19, residue-class tables for q ∈ {5, 7, 9, 11, 13, 17}, and SAT checks
-for 15 exceptional k. All 3733 odd non-prime-power k with 15 ≤ k ≤ 10001 have per-k certificates in Lean 4 + Mathlib
+for 15 exceptional k. All 161 odd non-prime-power k with 15 ≤ k ≤ 549 have per-k certificates in Lean 4 + Mathlib
 (`decide +kernel`, no `sorry`, no `native_decide`). The whole odd case is now formalised: `RecipRado.f2_odd` states that for odd k ≥ 4 that is not a
 prime power, every N satisfies `Forces k N ↔ 3k² ≤ N`, with no `sorry`, no `native_decide` and only
-the standard axioms (k ≤ 10001 by per-k certificates, k > 10001 by the general argument in
+the standard axioms (k ≤ 549 by per-k certificates, k > 549 by the general argument in
 `lean/RecipRado/General`). Not yet reviewed by a human.
+
+Odd prime powers (`primepower/`): `RecipRado.f2_odd_bounds` proves 3k² ≤ f₂(k) ≤ 3k² + 3k for every odd k ≥ 5
+(3k² + (k−1)/2 when k ≡ 1 mod 6), so with the even case f₂(k) = 3k² + O(k) for all k ≥ 4, answering the
+quadratic-upper-bound question (Problem 5.3 of arXiv 2607.04373). The proof combines the reduction theorem
+(now formalised for odd k ≥ 49) with k-parametric identity families, one per residue class mod 36.
+The lower bound is raised to f₂(p^m) ≥ 3p^{2m} + 3 for primes p ≥ 5 and f₂(3^m) ≥ 3^{2m+1} + 4 for m ≥ 2
+(Lean `RecipRado.PP.f2_pp_bounds`, `f2_pp3_bounds`; the paper had 3k² + 1, Problem 5.2), and by a hand proof
+f₂(p^m) − 3p^{2m} → ∞ as p → ∞ (`primepower/lower_bound.md`). Lean also proves f₂(k) ≥ 3k² + ρ(k) for p ≥ 5
+(`RecipRado.PP.f2_ge_rho`), where ρ(k) is the least T with a solution of 1/(3k) = Σ 1/xᵢ in xᵢ ≤ 3k² + T, xᵢ ≠ 3k²;
+the matching upper bound is open in general (`primepower/general_formula.md`).
+Exact values for odd prime powers k ≤ 47 are computed (Lean upper bounds, complete-search lower bounds);
+in every computed case f₂(k) = 3k² + ρ(k) for an explicit arithmetic quantity ρ(k), conjectured in general.
 
 ## 결과
 
@@ -42,10 +64,12 @@ the standard axioms (k ≤ 10001 by per-k certificates, k > 10001 by the general
 
 ## Lean 형식화 (`lean/CHECK.txt`)
 
-- k ≤ 10001: k별 증명서 3733개.
-- k > 10001: 일반 논법을 그대로 형식화했다(`lean/RecipRado/General`). 환원 정리, 보조정리 G(q ≥ 13으로 낮춤),
+- k ≤ 549: k별 증명서 161개. (처음에는 k ≤ 10001, 3733개였다. 일반 논법의 크기 조건을 다듬어 줄였다: 아래.)
+- k > 549: 일반 논법을 그대로 형식화했다(`lean/RecipRado/General`). 환원 정리, 보조정리 G(q ≥ 13으로 낮춤),
   q = 11, 9, 7, 5 전용 구성(나머지류 표 없이 s = q − 1 등 한 가지 구성), k = 3m 가족(m mod 270 전수 decide).
   서로소 분해 k = a·b (a < b)의 작은 쪽 a로 경우를 나눈다: a ≥ 13이면 보조정리 G, a ∈ {3, 5, 7, 9, 11}이면 전용 정리.
+  전용 정리의 조건은 b ≥ 130 (a = 3), 30 (a = 5), 72 (a = 7), 14 (a = 9), 50 (a = 11)이다.
+  예전에는 2000, 1000, 1000, 14, 455였고, 크기 부등식을 정확히 잡아 낮췄다. k > 549이면 이 조건이 모두 성립한다.
 
 ## 검증 수준
 
